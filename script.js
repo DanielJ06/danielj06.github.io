@@ -82,6 +82,7 @@
 
     btn.addEventListener('click', () => {
       navigator.clipboard.writeText(btn.dataset.email).then(() => {
+        window.cuelume?.play('success');
         const label = btn.querySelector('.copy-label');
         if (resetTimer) clearTimeout(resetTimer);
 
@@ -104,6 +105,49 @@
       });
     });
   });
+
+  const PARTICLE_EMOJIS = ['☕', '🚀', '🎨', '🦜'];
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function spawnPhotoParticles(wrapEl, photoEl) {
+    if (reduceMotion) return;
+    const count = 8;
+
+    for (let i = 0; i < count; i++) {
+      const angle = (Math.PI * 2 * i) / count + (Math.random() * 0.5 - 0.25);
+      const distance = 70 + Math.random() * 55;
+      const px = Math.cos(angle) * distance;
+      const py = Math.sin(angle) * distance;
+      const rotation = (Math.random() * 240 - 120).toFixed(0);
+
+      const particle = document.createElement('span');
+      particle.className = 'photo-particle';
+      particle.textContent = PARTICLE_EMOJIS[Math.floor(Math.random() * PARTICLE_EMOJIS.length)];
+      particle.style.setProperty('--px', `${px}px`);
+      particle.style.setProperty('--py', `${py}px`);
+      particle.style.setProperty('--pr', `${rotation}deg`);
+
+      particle.addEventListener('animationend', () => particle.remove());
+      wrapEl.insertBefore(particle, photoEl);
+    }
+  }
+
+  const heroPhotoWrap = document.querySelector('.hero-photo-wrap');
+  const heroPhoto = document.querySelector('.hero-photo');
+  if (heroPhoto && heroPhotoWrap) {
+    heroPhoto.addEventListener('click', () => {
+      heroPhoto.classList.remove('pulse');
+      void heroPhoto.offsetWidth;
+      heroPhoto.classList.add('pulse');
+      spawnPhotoParticles(heroPhotoWrap, heroPhoto);
+    });
+    heroPhoto.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        heroPhoto.click();
+      }
+    });
+  }
 
   document.querySelectorAll('.lang-toggle button').forEach(btn => {
     btn.addEventListener('click', () => {

@@ -1,9 +1,7 @@
 const TRANSLATIONS = {
   en: {
-    // Header
-    subtitle: "Mobile Engineer — React Native, iOS, Android",
-
     // Bio
+    section_about: "About",
     bio1: "<strong>Mobile engineer with 6+ years of experience</strong> building native and cross-platform apps. I've built and shipped production apps across the full mobile spectrum: <strong>React Native</strong> with TypeScript, native <strong>iOS</strong> with SwiftUI, and native <strong>Android</strong> with Kotlin.",
 
     // Highlights section
@@ -70,16 +68,11 @@ const TRANSLATIONS = {
     cta_email: "Copy email",
     cta_email_copied: "Copied!",
     cta_cv: "Download CV",
-
-    // Contact
-    section_contact: "Contact",
   },
 
   pt: {
-    // Cabeçalho
-    subtitle: "Engenheiro Mobile — React Native, iOS, Android",
-
     // Bio
+    section_about: "Sobre",
     bio1: "<strong>Engenheiro mobile com mais de 6 anos de experiência</strong> construindo apps nativos e cross-platform. Já construí e entreguei apps em produção em todo o espectro mobile: <strong>React Native</strong> com TypeScript, <strong>iOS</strong> nativo com SwiftUI e <strong>Android</strong> nativo com Kotlin.",
 
     // Seção Destaques
@@ -146,8 +139,5 @@ const TRANSLATIONS = {
     cta_email: "Copiar email",
     cta_email_copied: "Copiado!",
     cta_cv: "Baixar CV",
-
-    // Contato
-    section_contact: "Contato",
   },
 };
