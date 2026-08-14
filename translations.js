@@ -7,14 +7,21 @@ const TRANSLATIONS = {
     // Highlights section
     section_highlights: "Highlights",
 
+    inhotim_role: "Inhotim",
+    inhotim_badge: "Design Award",
+    inhotim_tag: "Official app for one of the world's largest open-air museums · Silver at the Brazilian Design Award",
+    inhotim_detail: "The official app for Inhotim, one of the <strong>world's largest</strong> open-air contemporary art museums. I worked across both platforms to build a visitor experience with multilingual content, audio and video playback, interactive maps, and analytics instrumentation. The app reached <strong>15k+ downloads</strong> and was recognized at the <strong>15th Brazilian Design Award</strong>: 4 shortlist nominations, a silver medal, and the popular vote award.",
+
     pagou_facil_role: "Pagou Fácil",
+    pagou_facil_tag: "iOS · Payments and debt negotiation",
     pagou_facil_detail: "A financial product for payments and debt negotiation, built for Paschoalotto. I was the <strong>solo iOS engineer</strong>, responsible for the full app architecture in SwiftUI, security implementation with certificate pinning and pentest hardening, and a component-driven design system. I also built automation workflows that turn the base template into new client-ready projects.",
 
     px_bank_role: "PX Bank",
+    px_bank_tag: "Android · Digital banking for drivers",
     px_bank_detail: "A driver-focused banking app where I led Android development from architecture definition to production delivery. Designed a modularized codebase with offline-first capabilities, CameraX, and custom UI components. Implemented Baseline Profiles that improved cold start time by <strong>50%+</strong>, and contributed to security with App Check, ProGuard, and reCAPTCHA. The app reached <strong>50k+ downloads</strong>.",
 
-    inhotim_role: "Inhotim",
-    inhotim_detail: "The official app for Inhotim, one of the <strong>world's largest</strong> open-air contemporary art museums. I worked across both platforms to build a visitor experience with multilingual content, audio and video playback, interactive maps, and analytics instrumentation. The app reached <strong>15k+ downloads</strong> and was recognized at the <strong>15th Brazilian Design Award</strong>: 4 shortlist nominations, a silver medal, and the popular vote award.",
+    vr_role: "VR Benefícios",
+    vr_tag: "React Native · Employee benefits",
 
     template_role: "Internal Starter Kit — SwiftUI, Automation",
     template_detail: "An internal foundation for faster mobile delivery at ioasys. I built reusable SwiftUI components, defined project conventions, and created automation scripts that transform a base template into production-ready client apps using exported design tokens — reducing new project setup from days to hours.",
@@ -78,14 +85,21 @@ const TRANSLATIONS = {
     // Seção Destaques
     section_highlights: "Destaques",
 
+    inhotim_role: "Inhotim",
+    inhotim_badge: "Prêmio de Design",
+    inhotim_tag: "App oficial de um dos maiores museus a céu aberto do mundo · Prata no Prêmio Brasileiro de Design",
+    inhotim_detail: "O app oficial do Inhotim, um dos <strong>maiores museus</strong> de arte contemporânea a céu aberto do mundo. Atuei em ambas as plataformas para construir uma experiência de visita com conteúdo multilíngue, reprodução de áudio e vídeo, mapas interativos e instrumentação de analytics. O app alcançou <strong>15k+ downloads</strong> e foi reconhecido no <strong>15º Prêmio de Design Brasileiro</strong>: 4 indicações na shortlist, medalha de prata e medalha de voto popular.",
+
     pagou_facil_role: "Pagou Fácil",
+    pagou_facil_tag: "iOS · Pagamentos e negociação de dívidas",
     pagou_facil_detail: "Um produto financeiro de pagamentos e negociação de dívidas, construído para a Paschoalotto. Fui o <strong>único engenheiro iOS</strong>, responsável por toda a arquitetura do app em SwiftUI, implementação de segurança com certificate pinning e hardening para pentest, e um design system baseado em componentes. Também construí fluxos de automação que transformam o template base em novos projetos prontos para clientes.",
 
     px_bank_role: "PX Bank",
+    px_bank_tag: "Android · Banco digital para motoristas",
     px_bank_detail: "Um app bancário para motoristas onde liderei o desenvolvimento Android da definição de arquitetura à entrega em produção. Projetei um codebase modularizado com capacidades offline-first, CameraX e componentes de UI customizados. Implementei Baseline Profiles que melhoraram o cold start em <strong>mais de 50%</strong>, e contribuí com segurança via App Check, ProGuard e reCAPTCHA. O app alcançou <strong>50k+ downloads</strong>.",
 
-    inhotim_role: "Inhotim",
-    inhotim_detail: "O app oficial do Inhotim, um dos <strong>maiores museus</strong> de arte contemporânea a céu aberto do mundo. Atuei em ambas as plataformas para construir uma experiência de visita com conteúdo multilíngue, reprodução de áudio e vídeo, mapas interativos e instrumentação de analytics. O app alcançou <strong>15k+ downloads</strong> e foi reconhecido no <strong>15º Prêmio de Design Brasileiro</strong>: 4 indicações na shortlist, medalha de prata e medalha de voto popular.",
+    vr_role: "VR Benefícios",
+    vr_tag: "React Native · Super-app de benefícios",
 
     template_role: "Starter Kit Interno — SwiftUI, Automação",
     template_detail: "Uma fundação interna para entregas mobile mais rápidas na ioasys. Construí componentes reutilizáveis em SwiftUI, defini convenções de projeto e criei scripts de automação que transformam um template base em apps prontos para produção usando design tokens exportados — reduzindo o setup de novos projetos de dias para horas.",
