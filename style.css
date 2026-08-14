@@ -277,6 +277,61 @@ strong {
   margin-top: 0.25rem;
 }
 
+/* Timeline (Journey) */
+.timeline {
+  list-style: none;
+}
+
+.timeline-item {
+  position: relative;
+  padding-left: 1.75rem;
+  padding-bottom: 2.25rem;
+}
+
+.timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+.timeline-marker {
+  position: absolute;
+  left: 0;
+  top: 0.4rem;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+.timeline-item:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 3.5px;
+  top: 1.1rem;
+  bottom: -0.25rem;
+  width: 1px;
+  background: var(--border);
+}
+
+.timeline-item--current .timeline-marker {
+  background: var(--text);
+}
+
+.timeline-content h3 {
+  margin-bottom: 0.2rem;
+}
+
+.timeline-meta {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-bottom: 0.35rem;
+}
+
+.timeline-detail {
+  font-size: 0.85rem;
+  color: #999;
+  margin-top: 0;
+}
+
 /* Writing / Sharing */
 .sharing-list {
   list-style: none;

@@ -37,17 +37,25 @@ const TRANSLATIONS = {
     // Journey section
     section_journey: "Journey",
 
-    journey_fullstack_title: "Full-stack & early products",
-    journey_fullstack_detail: "I started building products in JavaScript across web and mobile. At Vendergás I worked on a Next.js content platform and a React Native app for gas store management with real-time orders and inventory workflows. This is where I developed a <strong>product-first mindset</strong> and learned to think in systems.",
+    journey_ioasys_title: "Mobile Developer",
+    journey_ioasys_meta: "ioasys · Present",
+    journey_ioasys_dates: "2021",
+    journey_ioasys_detail: "I've grown into a mobile developer who covers the whole ecosystem, from Android to iOS to React Native, and into a stronger professional too: leading projects, mentoring, and working alongside some of Brazil's biggest brands for over 5 years. Across different contexts, challenges, and markets, I've expanded not just my technical skills, but my product thinking and client experience.",
 
-    journey_rn_title: "React Native across markets",
-    journey_rn_detail: "At RWTECH, I <strong>rewrote a native Java app in React Native</strong>, delivering geolocation, maps, camera, authentication, and offline support. Then at Kangwru, a European startup operating across Africa, I shipped features with TypeScript, Apollo Client, Reanimated 2, internationalization, and real-time operations. This is where I learned to balance developer experience, performance, and product velocity in cross-platform work.",
+    journey_kangwru_title: "Mobile Developer",
+    journey_kangwru_meta: "Kangwru",
+    journey_kangwru_dates: "2021",
+    journey_kangwru_detail: "At Kangwru, a European startup operating across Africa, I shipped mobile features with TypeScript, Apollo Client, Reanimated 2, internationalization, and real-time operations. This is where I learned to balance developer experience, performance, and product velocity in cross-platform work.",
 
-    journey_android_title: "Deep native Android",
-    journey_android_detail: "At ioasys, I worked on large-scale Android products for major Brazilian companies: digital banking, e-commerce, and rebranding initiatives. I went deep into architecture, modularization, performance optimization, and security hardening.",
+    journey_rwtech_title: "React Native Developer",
+    journey_rwtech_meta: "RWTECH",
+    journey_rwtech_dates: "2020",
+    journey_rwtech_detail: "At RWTECH, I <strong>rewrote a native Java app in React Native</strong>, delivering geolocation, maps, camera, authentication, and offline support. It was my first deep dive into cross-platform architecture.",
 
-    journey_ios_title: "iOS & current work",
-    journey_ios_detail: "Still at ioasys, I moved into iOS with SwiftUI and took on <strong>full product ownership</strong>, from app architecture and security to design systems and CI automation. Working natively on both platforms gave me a new and deeper perspective in the cross-platform ecosystem",
+    journey_vendergas_title: "Full Stack Developer",
+    journey_vendergas_meta: "Vendergás Soluções",
+    journey_vendergas_dates: "2020",
+    journey_vendergas_detail: "I started building products in JavaScript across web and mobile. At Vendergás I worked on a Next.js content platform and a React Native app for gas store management with real-time orders and inventory workflows. This is where I developed a <strong>product-first mindset</strong> and learned to think in systems.",
 
     // Writing section
     section_writing: "Writing",
@@ -105,17 +113,25 @@ const TRANSLATIONS = {
     // Seção Trajetória
     section_journey: "Trajetória",
 
-    journey_fullstack_title: "Full-stack & primeiros produtos",
-    journey_fullstack_detail: "Comecei construindo produtos em JavaScript para web e mobile. Na Vendergás trabalhei em uma plataforma de conteúdo Next.js e um app React Native para gestão de lojas de gás com pedidos em tempo real e fluxos de estoque. Foi onde desenvolvi uma <strong>mentalidade product-first</strong> e aprendi a pensar em sistemas.",
+    journey_ioasys_title: "Mobile Developer",
+    journey_ioasys_meta: "ioasys · Atual",
+    journey_ioasys_dates: "2021",
+    journey_ioasys_detail: "Me consolidei como desenvolvedor mobile em todo o ecossistema, do Android ao iOS ao React Native, e também como profissional: liderei projetos, fui mentor e, ao longo de mais de 5 anos, atuei junto de algumas das maiores marcas do Brasil. Em diferentes contextos, desafios e mercados, expandi não só minhas habilidades técnicas, mas também visão de produto e experiência com clientes.",
 
-    journey_rn_title: "React Native em diferentes mercados",
-    journey_rn_detail: "Na RWTECH, <strong>reescrevi um app nativo Java em React Native</strong>, entregando geolocalização, mapas, câmera, autenticação e suporte offline. Depois na Kangwru, uma startup europeia operando na África, entreguei features com TypeScript, Apollo Client, Reanimated 2, internacionalização e operações em tempo real. Foi onde aprendi a equilibrar experiência de desenvolvimento, performance e velocidade de produto em trabalho cross-platform.",
+    journey_kangwru_title: "Mobile Developer",
+    journey_kangwru_meta: "Kangwru",
+    journey_kangwru_dates: "2021",
+    journey_kangwru_detail: "Na Kangwru, uma startup europeia operando na África, entreguei features mobile com TypeScript, Apollo Client, Reanimated 2, internacionalização e operações em tempo real. Foi onde aprendi a equilibrar experiência de desenvolvimento, performance e velocidade de produto em trabalho cross-platform.",
 
-    journey_android_title: "Android nativo em profundidade",
-    journey_android_detail: "Na ioasys, trabalhei em produtos Android de grande escala para grandes empresas brasileiras: banking digital, e-commerce e iniciativas de rebranding. Mergulhei fundo em arquitetura, modularização, otimização de performance e security hardening.",
+    journey_rwtech_title: "React Native Developer",
+    journey_rwtech_meta: "RWTECH",
+    journey_rwtech_dates: "2020",
+    journey_rwtech_detail: "Na RWTECH, <strong>reescrevi um app nativo Java em React Native</strong>, entregando geolocalização, mapas, câmera, autenticação e suporte offline. Foi meu primeiro mergulho profundo em arquitetura cross-platform.",
 
-    journey_ios_title: "iOS & trabalho atual",
-    journey_ios_detail: "Ainda na ioasys, migrei para iOS com SwiftUI e assumi <strong>ownership completo do produto</strong>, de arquitetura e segurança a design systems e automação de CI. Trabalhar nativamente em ambas as plataformas me deu uma perspectiva nova e mais profunda do ecossistema cross-platform.",
+    journey_vendergas_title: "Full Stack Developer",
+    journey_vendergas_meta: "Vendergás Soluções",
+    journey_vendergas_dates: "2020",
+    journey_vendergas_detail: "Comecei construindo produtos em JavaScript para web e mobile. Na Vendergás trabalhei em uma plataforma de conteúdo Next.js e um app React Native para gestão de lojas de gás com pedidos em tempo real e fluxos de estoque. Foi onde desenvolvi uma <strong>mentalidade product-first</strong> e aprendi a pensar em sistemas.",
 
     // Seção Escrita
     section_writing: "Escrita",
