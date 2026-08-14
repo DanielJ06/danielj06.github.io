@@ -19,8 +19,48 @@
     });
   }
 
+  const BRAZIL_TIMEZONES = new Set([
+    'America/Sao_Paulo',
+    'America/Bahia',
+    'America/Fortaleza',
+    'America/Recife',
+    'America/Araguaina',
+    'America/Maceio',
+    'America/Belem',
+    'America/Noronha',
+    'America/Manaus',
+    'America/Campo_Grande',
+    'America/Cuiaba',
+    'America/Porto_Velho',
+    'America/Boa_Vista',
+    'America/Rio_Branco',
+    'America/Santarem',
+    'America/Eirunepe',
+  ]);
+
+  function detectLang() {
+    const saved = localStorage.getItem('lang');
+    if (saved === 'pt' || saved === 'en') return saved;
+
+    const languages = navigator.languages?.length
+      ? navigator.languages
+      : [navigator.language];
+
+    if (languages.some(locale => String(locale).toLowerCase().startsWith('pt'))) {
+      return 'pt';
+    }
+
+    try {
+      const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      if (BRAZIL_TIMEZONES.has(timeZone)) return 'pt';
+    } catch (_) {}
+
+    return 'en';
+  }
+
   function applyLang(lang) {
     root.setAttribute('data-lang', lang);
+    root.setAttribute('lang', lang === 'pt' ? 'pt-BR' : 'en');
     document.querySelectorAll('[data-i18n]').forEach(el => {
       const key = el.dataset.i18n;
       if (TRANSLATIONS[lang][key] !== undefined) {
@@ -35,7 +75,7 @@
 
   const currentLang = () => root.getAttribute('data-lang') || 'en';
 
-  applyLang(localStorage.getItem('lang') || 'en');
+  applyLang(detectLang());
 
   document.querySelectorAll('.copy-email').forEach(btn => {
     let resetTimer = null;
