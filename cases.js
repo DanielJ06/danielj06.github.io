@@ -1,0 +1,95 @@
+const CASE_STUDIES = {
+  inhotim: {
+    id: 'inhotim',
+    featured: true,
+    keys: {
+      role: 'inhotim_role',
+      tag: 'inhotim_tag',
+      downloads: 'inhotim_downloads',
+      context: 'inhotim_context',
+      detail: 'inhotim_detail',
+      insight: 'inhotim_insight',
+    },
+    icon: 'assets/cases/inhotim/icon.webp',
+    screenshots: [
+      'assets/cases/inhotim/screenshots/01.webp',
+      'assets/cases/inhotim/screenshots/02.webp',
+      'assets/cases/inhotim/screenshots/03.webp',
+      'assets/cases/inhotim/screenshots/04.webp',
+      'assets/cases/inhotim/screenshots/05.webp',
+      'assets/cases/inhotim/screenshots/06.webp',
+      'assets/cases/inhotim/screenshots/07.webp',
+    ],
+    links: {
+      ios: 'https://apps.apple.com/br/app/inhotim/id6681295655',
+      android: 'https://play.google.com/store/apps/details?id=br.org.inhotim',
+    },
+  },
+  'pagou-facil': {
+    id: 'pagou-facil',
+    keys: {
+      role: 'pagou_facil_role',
+      tag: 'pagou_facil_tag',
+      downloads: 'pagou_facil_downloads',
+      context: 'pagou_facil_context',
+      detail: 'pagou_facil_detail',
+      insight: 'pagou_facil_insight',
+    },
+    icon: 'assets/cases/pagou-facil/icon.webp',
+    screenshots: [
+      'assets/cases/pagou-facil/screenshots/01.webp',
+      'assets/cases/pagou-facil/screenshots/02.webp',
+      'assets/cases/pagou-facil/screenshots/03.webp',
+      'assets/cases/pagou-facil/screenshots/04.webp',
+    ],
+    links: {
+      ios: 'https://apps.apple.com/br/app/pagou-f%C3%A1cil/id6754612232',
+      android: 'https://play.google.com/store/apps/details?id=com.paschoalotto.pagoufacil',
+    },
+  },
+  'px-bank': {
+    id: 'px-bank',
+    keys: {
+      role: 'px_bank_role',
+      tag: 'px_bank_tag',
+      downloads: 'px_bank_downloads',
+      context: 'px_bank_context',
+      detail: 'px_bank_detail',
+    },
+    icon: 'assets/cases/px-bank/icon.webp',
+    screenshots: [
+      'assets/cases/px-bank/screenshots/01.webp',
+      'assets/cases/px-bank/screenshots/02.webp',
+      'assets/cases/px-bank/screenshots/03.webp',
+      'assets/cases/px-bank/screenshots/04.webp',
+      'assets/cases/px-bank/screenshots/05.webp',
+      'assets/cases/px-bank/screenshots/06.webp',
+    ],
+    links: {
+      ios: 'https://apps.apple.com/br/app/px-bank/id1629988392',
+      android: 'https://play.google.com/store/apps/details?id=br.com.px.banking',
+    },
+  },
+  vr: {
+    id: 'vr',
+    keys: {
+      role: 'vr_role',
+      tag: 'vr_tag',
+      downloads: 'vr_downloads',
+      context: 'vr_context',
+      detail: 'vr_detail',
+    },
+    icon: 'assets/cases/vr/icon.webp',
+    screenshots: [
+      'assets/cases/vr/screenshots/01.webp',
+      'assets/cases/vr/screenshots/02.webp',
+      'assets/cases/vr/screenshots/03.webp',
+      'assets/cases/vr/screenshots/04.webp',
+      'assets/cases/vr/screenshots/05.webp',
+    ],
+    links: {
+      ios: 'https://apps.apple.com/br/app/superapp-vr/id667577139',
+      android: 'https://play.google.com/store/apps/details?id=ws.hanzo.Vrrh',
+    },
+  },
+};
