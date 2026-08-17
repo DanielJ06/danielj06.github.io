@@ -83,6 +83,14 @@
     document.querySelectorAll('.lang-toggle button').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.lang === lang);
     });
+    document.title = TRANSLATIONS[lang].page_title;
+    const description = TRANSLATIONS[lang].page_description;
+    document.querySelectorAll(
+      'meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]'
+    ).forEach(el => el.setAttribute('content', description));
+    document.querySelectorAll(
+      'meta[property="og:title"], meta[name="twitter:title"]'
+    ).forEach(el => el.setAttribute('content', TRANSLATIONS[lang].page_title));
     syncCvLink(lang);
     onLangChange();
   }
@@ -94,28 +102,39 @@
   document.querySelectorAll('.copy-email').forEach(btn => {
     let resetTimer = null;
 
-    btn.addEventListener('click', () => {
-      navigator.clipboard.writeText(btn.dataset.email).then(() => {
-        window.cuelume?.play('success');
-        const label = btn.querySelector('.copy-label');
-        if (resetTimer) clearTimeout(resetTimer);
+    function flashLabel(key, { success = false } = {}) {
+      const label = btn.querySelector('.copy-label');
+      if (resetTimer) clearTimeout(resetTimer);
 
+      label.classList.add('fade');
+      btn.classList.toggle('copied', success);
+
+      setTimeout(() => {
+        label.textContent = TRANSLATIONS[currentLang()][key];
+        label.classList.remove('fade');
+      }, 150);
+
+      resetTimer = setTimeout(() => {
         label.classList.add('fade');
-        btn.classList.add('copied');
-
+        btn.classList.remove('copied');
         setTimeout(() => {
-          label.textContent = TRANSLATIONS[currentLang()].cta_email_copied;
+          label.textContent = TRANSLATIONS[currentLang()].cta_email;
           label.classList.remove('fade');
         }, 150);
+      }, 2000);
+    }
 
-        resetTimer = setTimeout(() => {
-          label.classList.add('fade');
-          btn.classList.remove('copied');
-          setTimeout(() => {
-            label.textContent = TRANSLATIONS[currentLang()].cta_email;
-            label.classList.remove('fade');
-          }, 150);
-        }, 2000);
+    btn.addEventListener('click', () => {
+      if (!navigator.clipboard?.writeText) {
+        flashLabel('cta_email_failed');
+        return;
+      }
+
+      navigator.clipboard.writeText(btn.dataset.email).then(() => {
+        window.cuelume?.play('success');
+        flashLabel('cta_email_copied', { success: true });
+      }).catch(() => {
+        flashLabel('cta_email_failed');
       });
     });
   });
