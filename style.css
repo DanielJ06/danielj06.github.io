@@ -15,6 +15,11 @@
   --border: #222;
   --font-heading: Georgia, 'Times New Roman', serif;
   --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --text-display: 1.8rem;
+  --text-heading: 1.2rem;
+  --text-body: 0.95rem;
+  --text-caption: 0.8rem;
+  --text-label: 0.75rem;
   --image-outline: 1px solid rgba(255, 255, 255, 0.1);
 }
 
@@ -60,7 +65,7 @@ body::-webkit-scrollbar {
 /* Typography */
 h1 {
   font-family: var(--font-heading);
-  font-size: 1.8rem;
+  font-size: var(--text-display);
   font-weight: 400;
   letter-spacing: -0.02em;
   line-height: 1.2;
@@ -70,8 +75,9 @@ h1 {
 
 h2 {
   font-family: var(--font-heading);
-  font-size: 1.2rem;
+  font-size: var(--text-heading);
   font-weight: 400;
+  line-height: 1.15;
   color: #fff;
   margin-bottom: 1.5rem;
   letter-spacing: 0.01em;
@@ -79,7 +85,7 @@ h2 {
 }
 
 h3 {
-  font-size: 0.95rem;
+  font-size: var(--text-body);
   font-weight: 600;
   color: var(--text);
 }
@@ -87,7 +93,6 @@ h3 {
 p {
   margin-bottom: 1rem;
   color: var(--text);
-  text-wrap: pretty;
 }
 
 /* Links */
@@ -207,7 +212,7 @@ header {
 
 .hero-name {
   font-family: var(--font-heading);
-  font-size: clamp(1.5rem, 4vw, 1.8rem);
+  font-size: clamp(1.4rem, 4vw, var(--text-display));
   font-weight: 400;
   letter-spacing: -0.01em;
   color: var(--text);
@@ -272,7 +277,7 @@ strong {
 /* Bio */
 .bio p {
   color: #999;
-  font-size: 0.95rem;
+  font-size: var(--text-body);
   line-height: 1.75;
 }
 
@@ -295,7 +300,7 @@ strong {
 
 /* Section intro (used in Genesys) */
 .section-intro {
-  font-size: 0.95rem;
+  font-size: var(--text-body);
   color: #999;
   line-height: 1.75;
   margin-bottom: 1.5rem;
@@ -309,7 +314,7 @@ strong {
   border-radius: 5px;
   padding: 0.4rem 0.8rem;
   font-family: var(--font-body);
-  font-size: 0.8rem;
+  font-size: var(--text-caption);
   color: var(--muted);
   display: inline-flex;
   align-items: center;
@@ -430,12 +435,12 @@ strong {
 }
 
 .experience-role {
-  font-size: 0.9rem;
+  font-size: var(--text-body);
   color: var(--muted);
 }
 
 .experience-detail {
-  font-size: 0.85rem;
+  font-size: var(--text-body);
   color: #999;
   margin-top: 0.25rem;
 }
@@ -554,7 +559,7 @@ strong {
   height: 48%;
   z-index: 1;
   pointer-events: none;
-  background: rgba(0, 0, 0, 0.06);
+  background: rgba(0, 0, 0, 0.22);
   backdrop-filter: blur(8px) saturate(1.05);
   -webkit-backdrop-filter: blur(8px) saturate(1.05);
   mask-image: linear-gradient(to top, black 0%, black 22%, transparent 100%);
@@ -617,7 +622,7 @@ strong {
   -webkit-backdrop-filter: blur(12px);
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14), 0 8px 20px rgba(0, 0, 0, 0.45);
   color: #f4f4f4;
-  font-size: 0.8rem;
+  font-size: var(--text-caption);
   font-weight: 500;
   letter-spacing: 0.01em;
   line-height: 1;
@@ -684,7 +689,7 @@ strong {
 .project-card--featured .project-card-info h3 {
   display: block;
   font-family: var(--font-heading);
-  font-size: 1.2rem;
+  font-size: var(--text-heading);
   font-weight: 400;
   line-height: 1.15;
   color: #fff;
@@ -703,16 +708,16 @@ strong {
 
 .project-card-tag {
   display: block;
-  font-size: 0.8rem;
+  font-size: var(--text-caption);
   color: var(--muted);
   margin-top: 0.2rem;
+  text-wrap: pretty;
 }
 
 .project-card--featured .project-card-tag {
   color: rgba(255, 255, 255, 0.62);
-  line-height: 1.35;
+  line-height: 1.4;
   margin-top: 0.15rem;
-  text-wrap: pretty;
   text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
 }
 
@@ -801,13 +806,13 @@ strong {
 }
 
 .timeline-meta {
-  font-size: 0.8rem;
+  font-size: var(--text-caption);
   color: var(--muted);
   margin-bottom: 0.35rem;
 }
 
 .timeline-detail {
-  font-size: 0.85rem;
+  font-size: var(--text-body);
   color: #999;
   margin-top: 0;
 }
@@ -822,22 +827,21 @@ strong {
 
 .sharing-item {
   display: grid;
-  grid-template-columns: 4.5rem 1fr;
+  grid-template-columns: 5.5rem 1fr;
   align-items: baseline;
   gap: 1.25rem;
 }
 
 .sharing-type {
-  font-size: 0.68rem;
+  font-size: var(--text-label);
   color: var(--muted);
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  opacity: 0.45;
   white-space: nowrap;
 }
 
 .sharing-title {
-  font-size: 0.9rem;
+  font-size: var(--text-body);
   color: #999;
 }
 
@@ -849,7 +853,7 @@ strong {
 
 /* Contact */
 .contact p {
-  font-size: 0.95rem;
+  font-size: var(--text-body);
   color: var(--muted);
 }
 
@@ -879,7 +883,7 @@ footer {
 }
 
 footer p {
-  font-size: 0.8rem;
+  font-size: var(--text-caption);
   color: var(--muted);
   opacity: 0.6;
 }
@@ -889,7 +893,7 @@ footer p {
   position: fixed;
   top: 1.5rem;
   right: 1.5rem;
-  font-size: 0.8rem;
+  font-size: var(--text-caption);
   color: var(--muted);
   z-index: 10;
   background: rgba(10, 10, 10, 0.7);
@@ -904,7 +908,7 @@ footer p {
   border: none;
   color: var(--muted);
   font-family: var(--font-body);
-  font-size: 0.8rem;
+  font-size: var(--text-caption);
   cursor: pointer;
   padding: 0.5rem 0.75rem;
   min-height: 44px;
@@ -938,10 +942,6 @@ footer p {
 @media (max-width: 480px) {
   .container {
     padding: 4.5rem 1.25rem 3rem;
-  }
-
-  .hero-name {
-    font-size: 1.4rem;
   }
 
   section {
@@ -1264,7 +1264,7 @@ main section:nth-of-type(6) {
 .case-head--icon .project-card-info h2 {
   display: block;
   font-family: var(--font-body);
-  font-size: 0.95rem;
+  font-size: var(--text-body);
   font-weight: 600;
   line-height: 1.15;
   letter-spacing: 0;
@@ -1296,7 +1296,7 @@ main section:nth-of-type(6) {
 .case-head--featured .project-card-info h2 {
   display: block;
   font-family: var(--font-heading);
-  font-size: 1.2rem;
+  font-size: var(--text-heading);
   font-weight: 400;
   line-height: 1.15;
   color: #fff;
@@ -1304,18 +1304,16 @@ main section:nth-of-type(6) {
 }
 
 .case-head--featured .project-card-tag {
-  line-height: 1.35;
+  line-height: 1.4;
   margin-top: 0.15rem;
-  text-wrap: pretty;
 }
 
 .case-context,
 .case-copy,
 .case-insight {
-  font-size: 0.85rem;
+  font-size: var(--text-body);
   line-height: 1.7;
   color: #999;
-  text-wrap: pretty;
 }
 
 .case-context {
@@ -1324,6 +1322,7 @@ main section:nth-of-type(6) {
 
 .case-insight {
   color: #7a7a7a;
+  text-wrap: pretty;
 }
 
 .case-context + .case-copy,

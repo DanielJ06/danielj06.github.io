@@ -2,25 +2,25 @@ const TRANSLATIONS = {
   en: {
     // Bio
     section_about: "About",
-    bio1: "<strong>Mobile engineer with 6+ years of experience</strong> building native and cross-platform apps. I've built and shipped production apps across the full mobile spectrum: <strong>React Native</strong> with TypeScript, native <strong>iOS</strong> with SwiftUI, and native <strong>Android</strong> with Kotlin.",
+    bio1: "<strong>Mobile engineer with 6+ years of experience</strong> building native and cross-platform apps. I’ve built and shipped production apps across the full mobile spectrum: <strong>React Native</strong> with TypeScript, native <strong>iOS</strong> with SwiftUI, and native <strong>Android</strong> with Kotlin.",
 
     // Highlights section
     section_highlights: "Highlights",
 
     inhotim_role: "Inhotim",
     inhotim_badge: "Design award",
-    inhotim_tag: "Official app of Latin America's largest open-air museum",
+    inhotim_tag: "Official app of Latin America’s largest open-air museum",
     inhotim_downloads: "50k+ downloads",
-    inhotim_context: "Inhotim is one of the <strong>world's largest</strong> open-air contemporary art museums: 140 hectares in Brumadinho, 335 thousand visitors in 2024. The official app is there so a visit fits in your pocket, from buying a ticket to reading the map, with routes that change with the weather and with how far someone can walk.",
+    inhotim_context: "Inhotim is one of the <strong>world’s largest</strong> open-air contemporary art museums: 140 hectares in Brumadinho, 335 thousand visitors in 2024. The official app is there so a visit fits in your pocket, from buying a ticket to reading the map, with routes that change with the weather and with how far someone can walk.",
     inhotim_detail: "I worked across both platforms to build that visit: the home, the full tickets section, multilingual content, audio and video playback, interactive maps, and analytics instrumentation.",
     inhotim_insight: "In the first month the app passed <strong>10 thousand downloads</strong>. At the <strong>15th Brazilian Design Award</strong> the product made four shortlists, took silver in Digital Design (App), and won the popular vote.",
 
     pagou_facil_role: "Pagou Fácil",
     pagou_facil_tag: "iOS · Payments and debt negotiation",
     pagou_facil_downloads: "5k+ downloads",
-    pagou_facil_context: "Pagou Fácil is Paschoalotto's app for checking a CPF, negotiating debt, and following an agreement. It is a sensitive financial product: people open it to see a restriction, close a deal, and pay. The company already ran this at scale on the web. The native app is the new channel.",
+    pagou_facil_context: "Pagou Fácil is Paschoalotto’s app for checking a CPF, negotiating debt, and following an agreement. It is a sensitive financial product: people open it to see a restriction, close a deal, and pay. The company already ran this at scale on the web. The native app is the new channel.",
     pagou_facil_detail: "I was the <strong>solo iOS engineer</strong>. I owned the full SwiftUI architecture, a component-driven design system, certificate pinning, and the hardening the pentest required. I also built the automation workflows that turn the internal template into a client-ready project.",
-    pagou_facil_insight: "This app was also proof of that starter kit. The same components and scripts I used here are what cut a new project's setup from days to hours.",
+    pagou_facil_insight: "This app was also proof of that starter kit. The same components and scripts I used here are what cut a new project’s setup from days to hours.",
 
     px_bank_role: "PX Bank",
     px_bank_tag: "Android · Digital banking for truck drivers",
@@ -29,9 +29,9 @@ const TRANSLATIONS = {
     px_bank_detail: "I led Android from architecture to production. I designed a modularized codebase with CameraX and custom UI components. I shipped Baseline Profiles that improved cold start by <strong>more than 50%</strong>, and I worked on security with App Check, ProGuard, and reCAPTCHA.",
 
     vr_role: "VR Benefícios",
-    vr_tag: "React Native · Brazil's largest benefits card",
+    vr_tag: "React Native · Brazil’s largest benefits card",
     vr_downloads: "10M+ downloads",
-    vr_context: "SuperApp VR is VR's national benefits app: meal and food balances, clock-in, offers, credit, and a virtual card in one place. It has been in the store since 2013. It is Brazil's largest worker benefits card.",
+    vr_context: "SuperApp VR is VR’s national benefits app: meal and food balances, clock-in, offers, credit, and a virtual card in one place. It has been in the store since 2013. It is Brazil’s largest worker benefits card.",
     vr_detail: "I work on SuperApp VR in React Native, on the benefits squad, which owns the card and benefits-balance management.",
 
     template_role: "Internal Starter Kit — SwiftUI, Automation",
@@ -56,7 +56,7 @@ const TRANSLATIONS = {
     journey_ioasys_title: "Mobile Developer",
     journey_ioasys_meta: "ioasys · Present",
     journey_ioasys_dates: "2021",
-    journey_ioasys_detail: "I've grown into a mobile developer who covers the whole ecosystem, from Android to iOS to React Native, and into a stronger professional too: leading projects, mentoring, and working alongside some of Brazil's biggest brands for over 5 years. Across different contexts, challenges, and markets, I've expanded not just my technical skills, but my product thinking and client experience.",
+    journey_ioasys_detail: "I’ve grown into a mobile developer who covers the whole ecosystem, from Android to iOS to React Native, and into a stronger professional too: leading projects, mentoring, and working alongside some of Brazil’s biggest brands for over 5 years. Across different contexts, challenges, and markets, I’ve expanded not just my technical skills, but my product thinking and client experience.",
 
     journey_kangwru_title: "Mobile Developer",
     journey_kangwru_meta: "Kangwru",
