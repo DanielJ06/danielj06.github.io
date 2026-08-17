@@ -174,17 +174,14 @@
   /* ─────────────────────────────────────────────────────────
    * ANIMATION STORYBOARD — case sheet
    *
-   *    0ms   overlay fades, sheet slides up (320ms, interruptible)
-   *   40ms   icon + title + downloads
-   *  120ms   context
-   *  200ms   detail
-   *  280ms   insight
-   *  360ms   screenshot filmstrip
+   *    0ms   overlay fades, sheet + content slide as one unit (320ms)
+   *  ~360ms remaining screenshots attach after the slide settles
    * ───────────────────────────────────────────────────────── */
   const SHEET = {
     duration: 320,
     dismissPx: 120,
     dismissVel: 0.45,
+    filmFirst: 4,
   };
 
   const sheet = document.querySelector('.case-sheet');
@@ -199,8 +196,10 @@
     let lastTrigger = null;
     let closeTimer = null;
     let animTimer = null;
+    let filmTimer = null;
     let historyPushed = false;
     let lockY = 0;
+    const warmed = new Set();
 
     const t = () => TRANSLATIONS[currentLang()] || TRANSLATIONS.en;
 
@@ -254,31 +253,88 @@
         .filter(el => !el.disabled && el.getAttribute('aria-hidden') !== 'true');
     }
 
-    function filmstrip(study) {
-      const shots = Array.isArray(study.screenshots) ? study.screenshots : [];
-      if (!shots.length) return '';
+    function caseShots(study) {
+      return Array.isArray(study.screenshots) ? study.screenshots : [];
+    }
+
+    function warmCase(id) {
+      const study = CASE_STUDIES[id];
+      if (!study || warmed.has(id)) return;
+      warmed.add(id);
+      const srcs = [study.icon, ...caseShots(study).slice(0, 2)].filter(Boolean);
+      srcs.forEach(src => {
+        const img = new Image();
+        img.decoding = 'async';
+        img.src = src;
+        img.decode?.().catch(() => {});
+      });
+    }
+
+    function filmImg(src, index) {
+      const eager = index < SHEET.filmFirst;
+      return `<img src="${escapeHtml(src)}" alt="" width="390" height="844" loading="${eager ? 'eager' : 'lazy'}" decoding="async" draggable="false">`;
+    }
+
+    function filmSlots(srcs, loaded) {
+      return srcs.map((src, i) => (
+        i < loaded
+          ? `<figure>${filmImg(src, i)}</figure>`
+          : `<figure data-src="${escapeHtml(src)}"></figure>`
+      )).join('');
+    }
+
+    function filmstrip(study, srcs, loaded) {
+      if (!srcs.length) return '';
       const label = currentLang() === 'pt' ? 'Capturas de tela' : 'Screenshots';
       return `
         <div class="case-film" role="region" aria-label="${label}">
           <div class="case-film-track">
-            ${shots.map((src, i) => {
-              const eager = i < 2;
-              const load = eager
-                ? 'loading="eager" fetchpriority="high"'
-                : 'loading="lazy"';
-              return `
-              <figure>
-                <img src="${escapeHtml(src)}" alt="" width="390" height="844" ${load} decoding="async" draggable="false">
-              </figure>
-            `;
-            }).join('')}
+            ${filmSlots(srcs, loaded)}
           </div>
         </div>
       `;
     }
 
+    function bindFilmImages(root) {
+      if (!root || reduceMotion) return;
+      root.querySelectorAll('img').forEach(img => {
+        if (img.dataset.filmBound) return;
+        img.dataset.filmBound = '1';
+        if (img.complete && img.naturalWidth) return;
+        img.classList.add('is-pending');
+        const done = () => img.classList.remove('is-pending');
+        img.addEventListener('load', done, { once: true });
+        img.addEventListener('error', done, { once: true });
+      });
+    }
+
+    function clearFilmTimer() {
+      if (!filmTimer) return;
+      clearTimeout(filmTimer);
+      filmTimer = null;
+    }
+
+    function hydrateFilm(track) {
+      if (!track) return;
+      track.querySelectorAll('figure[data-src]').forEach((figure, i) => {
+        const src = figure.dataset.src;
+        figure.removeAttribute('data-src');
+        figure.innerHTML = filmImg(src, SHEET.filmFirst + i);
+      });
+      bindFilmImages(track);
+    }
+
+    function queueRestFilm(id) {
+      filmTimer = setTimeout(() => {
+        filmTimer = null;
+        if (openId !== id) return;
+        hydrateFilm(bodyEl.querySelector('.case-film-track'));
+      }, reduceMotion ? 0 : SHEET.duration + 40);
+    }
+
     function bindFilmTrack(track) {
       if (!track) return;
+      bindFilmImages(track);
 
       track.scrollLeft = 0;
       if (reduceMotion) return;
@@ -329,7 +385,7 @@
       }, { passive: false });
     }
 
-    function renderCase(id) {
+    function renderCase(id, { deferFilm = false } = {}) {
       const study = CASE_STUDIES[id];
       if (!study) return;
       const ui = t();
@@ -340,7 +396,11 @@
       const detail = (keys.detail && ui[keys.detail]) || '';
       const insight = (keys.insight && ui[keys.insight]) || '';
       const headClass = study.featured ? 'case-head case-head--featured' : 'case-head case-head--icon';
+      const shots = caseShots(study);
+      const split = deferFilm && !reduceMotion && shots.length > SHEET.filmFirst;
+      const loaded = split ? SHEET.filmFirst : shots.length;
 
+      clearFilmTimer();
       bodyEl.innerHTML = `
         <div class="${headClass}">
           <img class="project-card-icon" src="${escapeHtml(study.icon)}" alt="" width="48" height="48">
@@ -354,7 +414,7 @@
         ${context ? `<div class="case-context" id="case-sheet-context">${context}</div>` : ''}
         ${detail ? `<div class="case-copy" id="case-sheet-copy">${detail}</div>` : ''}
         ${insight ? `<div class="case-insight" id="case-sheet-insight">${insight}</div>` : ''}
-        ${filmstrip(study)}
+        ${filmstrip(study, shots, loaded)}
       `;
 
       const describedBy = detail
@@ -369,6 +429,7 @@
 
       scroller.scrollTop = 0;
       bindFilmTrack(bodyEl.querySelector('.case-film-track'));
+      if (split) queueRestFilm(id);
     }
 
     function openSheet(id, trigger) {
@@ -383,7 +444,8 @@
       const alreadyOpen = openId !== null;
       openId = id;
       lastTrigger = trigger || lastTrigger;
-      renderCase(id);
+      warmCase(id);
+      renderCase(id, { deferFilm: !alreadyOpen });
       sheet.hidden = false;
 
       if (!alreadyOpen) {
@@ -411,6 +473,7 @@
       overlay.style.opacity = '';
 
       const finish = () => {
+        clearFilmTimer();
         sheet.hidden = true;
         bodyEl.innerHTML = '';
         unlockBody();
@@ -432,10 +495,17 @@
     }
 
     onLangChange = () => {
-      if (openId) renderCase(openId);
+      if (openId) renderCase(openId, { deferFilm: false });
     };
 
+    const idle = window.requestIdleCallback || (cb => setTimeout(cb, 400));
+    idle(() => warmCase('inhotim'));
+
     document.querySelectorAll('[data-case]').forEach(btn => {
+      const warm = () => warmCase(btn.dataset.case);
+      btn.addEventListener('pointerenter', warm);
+      btn.addEventListener('pointerdown', warm);
+      btn.addEventListener('focus', warm);
       btn.addEventListener('click', () => openSheet(btn.dataset.case, btn));
     });
 
