@@ -39,6 +39,7 @@
   ]);
 
   function detectLang() {
+    if (location.pathname.startsWith('/pt')) return 'pt';
     const saved = localStorage.getItem('lang');
     if (saved === 'pt' || saved === 'en') return saved;
 
@@ -187,6 +188,7 @@
       const selected = btn.dataset.lang;
       localStorage.setItem('lang', selected);
       applyLang(selected);
+      history.replaceState(null, '', selected === 'pt' ? '/pt/' : '/');
     });
   });
 
