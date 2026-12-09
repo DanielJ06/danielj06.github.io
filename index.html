@@ -10,6 +10,9 @@
   <meta name="author" content="Daniel de Jesus">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://danieljesus.dev/">
+  <link rel="alternate" hreflang="en" href="https://danieljesus.dev/">
+  <link rel="alternate" hreflang="pt-BR" href="https://danieljesus.dev/pt/">
+  <link rel="alternate" hreflang="x-default" href="https://danieljesus.dev/">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
@@ -17,9 +20,16 @@
   <meta property="og:title" content="Daniel de Jesus — Mobile Engineer">
   <meta property="og:description" content="Mobile engineer with 6+ years shipping React Native, iOS (SwiftUI), and Android (Kotlin) products. Deep native platform knowledge applied to cross-platform architecture.">
   <meta property="og:site_name" content="Daniel de Jesus">
+  <meta property="og:image" content="https://danieljesus.dev/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Daniel de Jesus, Mobile Engineer">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="pt_BR">
 
   <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://danieljesus.dev/assets/og.jpg">
   <meta name="twitter:site" content="@danielj_genesys">
   <meta name="twitter:creator" content="@danielj_genesys">
   <meta name="twitter:title" content="Daniel de Jesus — Mobile Engineer">
@@ -33,9 +43,10 @@
       {
         "@type": "Person",
         "name": "Daniel de Jesus",
+        "image": "https://danieljesus.dev/assets/me.webp",
         "url": "https://danieljesus.dev/",
         "email": "daniel.j.rodrigues06@gmail.com",
-        "jobTitle": "React Native & iOS Engineer",
+        "jobTitle": "Mobile Engineer",
         "description": "Mobile engineer with 6+ years of experience shipping React Native, iOS, and Android products. Deep native platform knowledge in SwiftUI and Kotlin applied to cross-platform architecture.",
         "knowsAbout": [
           "React Native", "iOS", "SwiftUI", "Swift", "AppKit",
@@ -60,7 +71,7 @@
 
   <meta name="theme-color" content="#0a0a0a">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 
@@ -97,14 +108,14 @@
     <main>
 
       <section class="bio">
-        <h2 data-i18n="section_about"></h2>
-        <p data-i18n="bio1"></p>
+        <h2 data-i18n="section_about">About</h2>
+        <p data-i18n="bio1"><strong>Mobile engineer with 6+ years of experience</strong> building native and cross-platform apps. I’ve built and shipped production apps across the full mobile spectrum: <strong>React Native</strong> with TypeScript, native <strong>iOS</strong> with SwiftUI, and native <strong>Android</strong> with Kotlin.</p>
         <div class="bio-actions">
           <button class="copy-email" data-email="daniel.j.rodrigues06@gmail.com" data-cuelume-press data-cuelume-release>
-            <span class="copy-label" data-i18n="cta_email"></span>
+            <span class="copy-label" data-i18n="cta_email">Copy email</span>
           </button>
           <a class="download-cv" href="assets/Daniel_Rodrigues_CV_EN.docx" download="Daniel_Rodrigues_CV_EN.docx" data-cuelume-hover="tick">
-            <span class="cv-label" data-i18n="cta_cv"></span>
+            <span class="cv-label" data-i18n="cta_cv">Download CV</span>
           </a>
         </div>
       </section>
@@ -112,7 +123,7 @@
       <hr class="separator">
 
       <section class="experience">
-        <h2 data-i18n="section_highlights"></h2>
+        <h2 data-i18n="section_highlights">Highlights</h2>
 
         <div class="project-gallery">
           <button type="button" class="project-card project-card--featured" data-case="inhotim" aria-haspopup="dialog">
@@ -133,13 +144,13 @@
                   </g>
                   <path d="M12 16.3l2.7 2.7 5.5-5.6" fill="none" stroke="#1a1a1a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
-                <span data-i18n="inhotim_badge"></span>
+                <span data-i18n="inhotim_badge">Design award</span>
               </span>
               <div class="project-card-caption">
                 <img class="project-card-icon" src="assets/cases/inhotim/icon.webp" alt="" loading="lazy">
                 <div class="project-card-info">
-                  <h3 data-i18n="inhotim_role"></h3>
-                  <span class="project-card-tag" data-i18n="inhotim_tag"></span>
+                  <h3 data-i18n="inhotim_role">Inhotim</h3>
+                  <span class="project-card-tag" data-i18n="inhotim_tag">Official app of Latin America’s largest open-air museum</span>
                 </div>
               </div>
             </div>
@@ -149,8 +160,8 @@
             <button type="button" class="project-card project-card--icon" data-case="pagou-facil" aria-haspopup="dialog">
               <img class="project-card-icon" src="assets/cases/pagou-facil/icon.webp" alt="" loading="lazy">
               <div class="project-card-info">
-                <h3 data-i18n="pagou_facil_role"></h3>
-                <span class="project-card-tag" data-i18n="pagou_facil_tag"></span>
+                <h3 data-i18n="pagou_facil_role">Pagou Fácil</h3>
+                <span class="project-card-tag" data-i18n="pagou_facil_tag">iOS · Payments and debt negotiation</span>
               </div>
               <svg class="project-card-chevron" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
                 <path d="M6 3.5L11 8l-5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -160,8 +171,8 @@
             <button type="button" class="project-card project-card--icon" data-case="px-bank" aria-haspopup="dialog">
               <img class="project-card-icon" src="assets/cases/px-bank/icon.webp" alt="" loading="lazy">
               <div class="project-card-info">
-                <h3 data-i18n="px_bank_role"></h3>
-                <span class="project-card-tag" data-i18n="px_bank_tag"></span>
+                <h3 data-i18n="px_bank_role">PX Bank</h3>
+                <span class="project-card-tag" data-i18n="px_bank_tag">Android · Digital banking for truck drivers</span>
               </div>
               <svg class="project-card-chevron" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
                 <path d="M6 3.5L11 8l-5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -171,8 +182,8 @@
             <button type="button" class="project-card project-card--icon" data-case="vr" aria-haspopup="dialog">
               <img class="project-card-icon" src="assets/cases/vr/icon.webp" alt="" loading="lazy">
               <div class="project-card-info">
-                <h3 data-i18n="vr_role"></h3>
-                <span class="project-card-tag" data-i18n="vr_tag"></span>
+                <h3 data-i18n="vr_role">VR Benefícios</h3>
+                <span class="project-card-tag" data-i18n="vr_tag">React Native · Brazil’s largest benefits card</span>
               </div>
               <svg class="project-card-chevron" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
                 <path d="M6 3.5L11 8l-5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -185,42 +196,42 @@
       <hr class="separator">
 
       <section class="experience">
-        <h2 data-i18n="section_journey"></h2>
+        <h2 data-i18n="section_journey">Journey</h2>
 
         <ol class="timeline">
           <li class="timeline-item timeline-item--current">
             <span class="timeline-marker" aria-hidden="true"></span>
             <div class="timeline-content">
-              <h3 data-i18n="journey_ioasys_title"></h3>
-              <p class="timeline-meta"><span data-i18n="journey_ioasys_dates"></span> &middot; <span data-i18n="journey_ioasys_meta"></span></p>
-              <p class="timeline-detail" data-i18n="journey_ioasys_detail"></p>
+              <h3 data-i18n="journey_ioasys_title">Mobile Developer</h3>
+              <p class="timeline-meta"><span data-i18n="journey_ioasys_dates">2021</span> &middot; <span data-i18n="journey_ioasys_meta">ioasys · Present</span></p>
+              <p class="timeline-detail" data-i18n="journey_ioasys_detail">I’ve grown into a mobile developer who covers the whole ecosystem, from Android to iOS to React Native, and into a stronger professional too: leading projects, mentoring, and working alongside some of Brazil’s biggest brands for over 5 years. Across different contexts, challenges, and markets, I’ve expanded not just my technical skills, but my product thinking and client experience.</p>
             </div>
           </li>
 
           <li class="timeline-item">
             <span class="timeline-marker" aria-hidden="true"></span>
             <div class="timeline-content">
-              <h3 data-i18n="journey_kangwru_title"></h3>
-              <p class="timeline-meta"><span data-i18n="journey_kangwru_dates"></span> &middot; <span data-i18n="journey_kangwru_meta"></span></p>
-              <p class="timeline-detail" data-i18n="journey_kangwru_detail"></p>
+              <h3 data-i18n="journey_kangwru_title">Mobile Developer</h3>
+              <p class="timeline-meta"><span data-i18n="journey_kangwru_dates">2021</span> &middot; <span data-i18n="journey_kangwru_meta">Kangwru</span></p>
+              <p class="timeline-detail" data-i18n="journey_kangwru_detail">At Kangwru, a European startup operating across Africa, I shipped mobile features with TypeScript, Apollo Client, Reanimated 2, internationalization, and real-time operations. This is where I learned to balance developer experience, performance, and product velocity in cross-platform work.</p>
             </div>
           </li>
 
           <li class="timeline-item">
             <span class="timeline-marker" aria-hidden="true"></span>
             <div class="timeline-content">
-              <h3 data-i18n="journey_rwtech_title"></h3>
-              <p class="timeline-meta"><span data-i18n="journey_rwtech_dates"></span> &middot; <span data-i18n="journey_rwtech_meta"></span></p>
-              <p class="timeline-detail" data-i18n="journey_rwtech_detail"></p>
+              <h3 data-i18n="journey_rwtech_title">React Native Developer</h3>
+              <p class="timeline-meta"><span data-i18n="journey_rwtech_dates">2020</span> &middot; <span data-i18n="journey_rwtech_meta">RWTECH</span></p>
+              <p class="timeline-detail" data-i18n="journey_rwtech_detail">At RWTECH, I <strong>rewrote a native Java app in React Native</strong>, delivering geolocation, maps, camera, authentication, and offline support. It was my first deep dive into cross-platform architecture.</p>
             </div>
           </li>
 
           <li class="timeline-item">
             <span class="timeline-marker" aria-hidden="true"></span>
             <div class="timeline-content">
-              <h3 data-i18n="journey_vendergas_title"></h3>
-              <p class="timeline-meta"><span data-i18n="journey_vendergas_dates"></span> &middot; <span data-i18n="journey_vendergas_meta"></span></p>
-              <p class="timeline-detail" data-i18n="journey_vendergas_detail"></p>
+              <h3 data-i18n="journey_vendergas_title">Full Stack Developer</h3>
+              <p class="timeline-meta"><span data-i18n="journey_vendergas_dates">2020</span> &middot; <span data-i18n="journey_vendergas_meta">Vendergás Soluções</span></p>
+              <p class="timeline-detail" data-i18n="journey_vendergas_detail">I started building products in JavaScript across web and mobile. At Vendergás I worked on a Next.js content platform and a React Native app for gas store management with real-time orders and inventory workflows. This is where I developed a <strong>product-first mindset</strong> and learned to think in systems.</p>
             </div>
           </li>
         </ol>
@@ -230,22 +241,22 @@
 
       <section class="experience">
         <img src="assets/genesys.svg" alt="Genesys*" class="genesys-logo">
-        <p class="section-intro" data-i18n="genesys_intro"></p>
+        <p class="section-intro" data-i18n="genesys_intro">My independent studio. Where craft and extreme attention to detail are non-negotiable, every micro-interaction is a deliberate choice, and taste is the baseline — not the goal.</p>
 
         <ul class="experience-list">
           <li class="experience-item">
-            <h3 data-i18n="scheduling_saas_role"></h3>
-            <p class="experience-detail" data-i18n="scheduling_saas_detail"></p>
+            <h3 data-i18n="scheduling_saas_role">Loomis</h3>
+            <p class="experience-detail" data-i18n="scheduling_saas_detail">A booking platform built with <strong>Next.js</strong> and <strong>Supabase</strong>, currently serving 2 barbershops and an aesthetics clinic. Built end-to-end, from database design and auth to the client-facing booking flow.</p>
           </li>
 
           <li class="experience-item">
-            <h3 data-i18n="psych_saas_role"></h3>
-            <p class="experience-detail" data-i18n="psych_saas_detail"></p>
+            <h3 data-i18n="psych_saas_role">Synapse</h3>
+            <p class="experience-detail" data-i18n="psych_saas_detail">A practice management tool for independent psychologists, built with <strong>Next.js</strong> and <strong>Supabase</strong>. Currently in development, with plans to evolve into a <strong>React Native</strong> mobile-first experience.</p>
           </li>
 
           <li class="experience-item">
-            <h3 data-i18n="leaf_role"></h3>
-            <p class="experience-detail" data-i18n="leaf_detail"></p>
+            <h3 data-i18n="leaf_role">Leaf</h3>
+            <p class="experience-detail" data-i18n="leaf_detail">A minimal, markdown-first note-taking app for macOS, built in <strong>SwiftUI</strong> with <strong>AppKit</strong>. Currently being ported to <strong>iOS and iPadOS</strong>. Focused on craft, interaction design, and delivering a premium native experience.</p>
           </li>
         </ul>
       </section>
@@ -253,37 +264,37 @@
       <hr class="separator">
 
       <section class="sharing">
-        <h2 data-i18n="section_community"></h2>
+        <h2 data-i18n="section_community">Community</h2>
 
         <ul class="sharing-list">
           <li class="sharing-item">
-            <span class="sharing-type" data-i18n="tag_article"></span>
-            <a href="https://medium.com/ioasys-voices/como-baseline-profile-pode-fazer-seu-app-voar-ff04aeff545a" target="_blank" rel="noopener" class="sharing-title" data-i18n="article1_title"></a>
+            <span class="sharing-type" data-i18n="tag_article">Article</span>
+            <a href="https://medium.com/ioasys-voices/como-baseline-profile-pode-fazer-seu-app-voar-ff04aeff545a" target="_blank" rel="noopener" class="sharing-title" data-i18n="article1_title">How Baseline Profile can make your app fly (Portuguese)</a>
           </li>
 
           <li class="sharing-item">
-            <span class="sharing-type" data-i18n="tag_article"></span>
-            <a href="https://medium.com/ioasys-voices/jetpack-compose-come%C3%A7ando-com-canvas-cda3b8ff2e93" target="_blank" rel="noopener" class="sharing-title" data-i18n="article2_title"></a>
+            <span class="sharing-type" data-i18n="tag_article">Article</span>
+            <a href="https://medium.com/ioasys-voices/jetpack-compose-come%C3%A7ando-com-canvas-cda3b8ff2e93" target="_blank" rel="noopener" class="sharing-title" data-i18n="article2_title">Jetpack Compose — Getting started with Canvas (Portuguese)</a>
           </li>
 
           <li class="sharing-item">
-            <span class="sharing-type" data-i18n="tag_teaching"></span>
-            <a href="https://www.youtube.com/watch?v=qpJTXgTgS_8" target="_blank" rel="noopener" class="sharing-title" data-i18n="video1_title"></a>
+            <span class="sharing-type" data-i18n="tag_teaching">Teaching</span>
+            <a href="https://www.youtube.com/watch?v=qpJTXgTgS_8" target="_blank" rel="noopener" class="sharing-title" data-i18n="video1_title">Why use Compose, anyway?</a>
           </li>
 
           <li class="sharing-item">
-            <span class="sharing-type" data-i18n="tag_teaching"></span>
-            <a href="https://www.youtube.com/watch?v=SMQVuCfUFX4" target="_blank" rel="noopener" class="sharing-title" data-i18n="video2_title"></a>
+            <span class="sharing-type" data-i18n="tag_teaching">Teaching</span>
+            <a href="https://www.youtube.com/watch?v=SMQVuCfUFX4" target="_blank" rel="noopener" class="sharing-title" data-i18n="video2_title">Getting started with Kotlin — Variables</a>
           </li>
 
           <li class="sharing-item">
-            <span class="sharing-type" data-i18n="tag_teaching"></span>
-            <a href="https://www.youtube.com/watch?v=bPDru7iTFY4" target="_blank" rel="noopener" class="sharing-title" data-i18n="video3_title"></a>
+            <span class="sharing-type" data-i18n="tag_teaching">Teaching</span>
+            <a href="https://www.youtube.com/watch?v=bPDru7iTFY4" target="_blank" rel="noopener" class="sharing-title" data-i18n="video3_title">Inspecting your apps with Reactotron</a>
           </li>
 
           <li class="sharing-item">
-            <span class="sharing-type" data-i18n="tag_teaching"></span>
-            <span class="sharing-title" data-i18n="camp_title"></span>
+            <span class="sharing-type" data-i18n="tag_teaching">Teaching</span>
+            <span class="sharing-title" data-i18n="camp_title">ioasys CAMP — Instructor &amp; Mentor</span>
           </li>
         </ul>
       </section>
