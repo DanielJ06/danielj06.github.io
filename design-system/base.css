@@ -1,0 +1,174 @@
+/* =============================================================================
+   BASE
+   Reset, element defaults and text styles. Element selectors live here only;
+   components never style bare elements.
+   ========================================================================== */
+
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+}
+
+@layer base {
+  html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+    overflow-y: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--color-bg);
+    color: var(--color-text);
+    line-height: var(--leading-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  ::selection {
+    background: var(--color-selection);
+    color: var(--color-text-strong);
+  }
+
+  h1 {
+    font-family: var(--font-heading);
+    font-size: var(--text-display);
+    font-weight: var(--weight-regular);
+    letter-spacing: var(--tracking-tight);
+    line-height: var(--leading-snug);
+    color: var(--color-text);
+    text-wrap: balance;
+  }
+
+  h2 {
+    font-family: var(--font-heading);
+    font-size: var(--text-title);
+    font-weight: var(--weight-regular);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-wide);
+    color: var(--color-text-strong);
+    margin-bottom: var(--space-6);
+    text-wrap: balance;
+  }
+
+  h3 {
+    font-size: var(--text-body);
+    font-weight: var(--weight-semibold);
+    color: var(--color-text);
+  }
+
+  p {
+    margin-bottom: var(--space-4);
+    color: var(--color-text);
+  }
+
+  strong {
+    color: var(--color-text);
+    font-weight: var(--weight-semibold);
+  }
+
+  a {
+    color: var(--color-link);
+    text-decoration: none;
+    transition: color var(--duration-base) var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    a:hover {
+      color: var(--color-link-hover);
+    }
+  }
+
+  /* @component text
+   * Text styles for free-form copy. Components own their typography, so reach
+   * for these only when content is not inside a component.
+   *   .text-display   serif identity line (same as h1)
+   *   .text-title     serif section title (same as h2, without margin)
+   *   .text-subtitle  sans semibold item title (same as h3)
+   *   .text-body      primary paragraph
+   *   .text-intro     secondary paragraph that opens a section
+   *   .text-caption   metadata
+   *   .text-label     uppercase category
+   */
+  .text-display {
+    font-family: var(--font-heading);
+    font-size: var(--text-display);
+    font-weight: var(--weight-regular);
+    letter-spacing: var(--tracking-tight);
+    line-height: var(--leading-snug);
+    color: var(--color-text);
+  }
+
+  .text-title {
+    font-family: var(--font-heading);
+    font-size: var(--text-title);
+    font-weight: var(--weight-regular);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-wide);
+    color: var(--color-text-strong);
+  }
+
+  .text-subtitle {
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    font-weight: var(--weight-semibold);
+    color: var(--color-text);
+  }
+
+  .text-body {
+    font-size: var(--text-body);
+    line-height: var(--leading-body);
+    color: var(--color-text);
+  }
+
+  .text-intro {
+    font-size: var(--text-body);
+    line-height: var(--leading-relaxed);
+    color: var(--color-text-secondary);
+  }
+
+  .text-caption {
+    font-size: var(--text-caption);
+    color: var(--color-text-muted);
+  }
+
+  .text-label {
+    font-size: var(--text-label);
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-caps);
+    white-space: nowrap;
+  }
+
+  @media print {
+    body {
+      background: var(--neutral-0);
+      color: var(--neutral-900);
+    }
+
+    a {
+      color: var(--neutral-900);
+    }
+
+    .dock,
+    .sheet {
+      display: none !important;
+    }
+  }
+}

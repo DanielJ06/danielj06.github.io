@@ -54,8 +54,8 @@ const TRANSLATIONS = {
     section_journey: "Journey",
 
     journey_ioasys_title: "Mobile Developer",
-    journey_ioasys_meta: "ioasys · Present",
-    journey_ioasys_dates: "2021",
+    journey_ioasys_meta: "ioasys",
+    journey_ioasys_dates: "2021 — Present",
     journey_ioasys_detail: "I’ve grown into a mobile developer who covers the whole ecosystem, from Android to iOS to React Native, and into a stronger professional too: leading projects, mentoring, and working alongside some of Brazil’s biggest brands for over 5 years. Across different contexts, challenges, and markets, I’ve expanded not just my technical skills, but my product thinking and client experience.",
 
     journey_kangwru_title: "Mobile Developer",
@@ -87,13 +87,13 @@ const TRANSLATIONS = {
     tag_video: "Video",
 
     page_title: "Daniel de Jesus — Mobile Engineer",
+    hero_role: "Mobile engineer · React Native, iOS &amp; Android",
     page_description: "Mobile engineer with 6+ years shipping React Native, iOS (SwiftUI), and Android (Kotlin) products. Deep native platform knowledge applied to cross-platform architecture.",
     nav_language: "Language",
     nav_contact: "Contact",
 
     cta_email: "Copy email",
     cta_email_copied: "Copied",
-    cta_email_failed: "Unable to copy. Use the mail icon instead.",
     cta_cv: "Download CV",
 
     case_close: "Close",
@@ -155,8 +155,8 @@ const TRANSLATIONS = {
     section_journey: "Trajetória",
 
     journey_ioasys_title: "Mobile Developer",
-    journey_ioasys_meta: "ioasys · Atual",
-    journey_ioasys_dates: "2021",
+    journey_ioasys_meta: "ioasys",
+    journey_ioasys_dates: "2021 — Atual",
     journey_ioasys_detail: "Me consolidei como desenvolvedor mobile em todo o ecossistema, do Android ao iOS ao React Native, e também como profissional: liderei projetos, fui mentor e, ao longo de mais de 5 anos, atuei junto de algumas das maiores marcas do Brasil. Em diferentes contextos, desafios e mercados, expandi não só minhas habilidades técnicas, mas também visão de produto e experiência com clientes.",
 
     journey_kangwru_title: "Mobile Developer",
@@ -188,13 +188,13 @@ const TRANSLATIONS = {
     tag_video: "Vídeo",
 
     page_title: "Daniel de Jesus — Engenheiro Mobile",
+    hero_role: "Engenheiro mobile · React Native, iOS e Android",
     page_description: "Engenheiro mobile com mais de 6 anos entregando produtos em React Native, iOS (SwiftUI) e Android (Kotlin). Conhecimento nativo profundo aplicado à arquitetura cross-platform.",
     nav_language: "Idioma",
     nav_contact: "Contato",
 
     cta_email: "Copiar email",
     cta_email_copied: "Copiado",
-    cta_email_failed: "Não foi possível copiar. Use o ícone de email.",
     cta_cv: "Baixar CV",
 
     case_close: "Fechar",
