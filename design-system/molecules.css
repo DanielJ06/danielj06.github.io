@@ -1,0 +1,486 @@
+/* =============================================================================
+   MOLECULES
+   Small groups of atoms that work as one unit.
+   ========================================================================== */
+
+@layer molecules {
+  /* @component button-group
+   * Horizontal run of .button or .icon-button.
+   * Modifiers: --tight  small gap and no wrapping, for icon buttons
+   */
+  .button-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2-5);
+  }
+
+  /* @component action-row
+   * Horizontal run of .text-action, wraps on narrow screens.
+   */
+  .action-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1) var(--space-7);
+  }
+
+  .button-group--tight {
+    flex-wrap: nowrap;
+    gap: var(--space-1);
+  }
+
+  /* @component segmented
+   * Small glass control with mutually exclusive options (language switch).
+   * Elements:  .segmented__option   <button> with aria-pressed
+   *            .segmented__divider  decorative glyph between options
+   * States:    [aria-pressed="true"]  selected option
+   *            :hover :focus-visible
+   */
+  .segmented {
+    display: inline-block;
+    font-size: var(--text-caption);
+    color: var(--color-text-muted);
+    background: var(--color-surface-glass);
+    backdrop-filter: var(--blur-glass);
+    -webkit-backdrop-filter: var(--blur-glass);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--ring-hairline-inset);
+  }
+
+  .segmented__option {
+    min-height: var(--size-hit);
+    padding: var(--space-2) var(--space-3);
+    border: none;
+    border-radius: var(--radius-sm);
+    background: none;
+    color: var(--color-text-muted);
+    font-family: var(--font-body);
+    font-size: var(--text-label);
+    font-weight: var(--weight-medium);
+    letter-spacing: var(--tracking-caps);
+    opacity: var(--opacity-subtle);
+    outline: none;
+    cursor: pointer;
+    transition:
+      color var(--duration-base) var(--ease-out),
+      filter var(--duration-base) var(--ease-out),
+      opacity var(--duration-base) var(--ease-out);
+  }
+
+  .segmented__option:focus-visible {
+    color: var(--color-link-hover);
+    box-shadow: var(--ring-focus);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .segmented__option:hover {
+      color: var(--color-link-hover);
+    }
+  }
+
+  .segmented__option[aria-pressed="true"] {
+    color: var(--color-text);
+    filter: none;
+    opacity: 1;
+  }
+
+  .segmented__divider {
+    opacity: var(--opacity-faint);
+  }
+
+  /* @component media-row
+   * Tappable list row: app icon, title + subtitle, chevron. Its icon column
+   * shares --media-spine with .media-card so icons and titles line up.
+   * Elements:  .media-row__media (an .app-icon)  .media-row__body
+   *            .media-row__title  .media-row__subtitle  .media-row__trailing (an .icon)
+   * States:    :hover (icon brightens, chevron lights up)  :focus-visible
+   */
+  .media-row {
+    display: grid;
+    grid-template-columns: var(--media-spine) minmax(0, 1fr) var(--media-trailing);
+    column-gap: var(--media-gap);
+    align-items: center;
+    width: 100%;
+    min-height: var(--size-hit);
+    padding: 0;
+    border: none;
+    background: none;
+    appearance: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .media-row:focus {
+    outline: none;
+  }
+
+  .media-row:focus-visible {
+    box-shadow: var(--ring-focus);
+    border-radius: var(--radius-lg);
+  }
+
+  .media-row__media {
+    justify-self: center;
+    filter: var(--filter-dim);
+    transition: filter var(--duration-moderate) var(--ease-out);
+  }
+
+  .media-row__body {
+    display: block;
+    min-width: 0;
+  }
+
+  .media-row__title {
+    display: block;
+    font-size: var(--text-body);
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-tight);
+    color: var(--color-text);
+  }
+
+  .media-row__subtitle {
+    display: block;
+    margin-top: var(--space-0-5);
+    font-size: var(--text-caption);
+    line-height: var(--leading-compact);
+    color: var(--color-text-muted);
+    text-wrap: pretty;
+  }
+
+  .media-row__trailing {
+    justify-self: center;
+    color: var(--color-text-muted);
+    opacity: var(--opacity-faint);
+    transition:
+      opacity var(--duration-base) var(--ease-out),
+      color var(--duration-base) var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .media-row:hover .media-row__media {
+      filter: none;
+    }
+
+    .media-row:hover .media-row__trailing {
+      opacity: var(--opacity-strong);
+      color: var(--color-link-hover);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .media-row__media {
+      transition: none;
+    }
+  }
+
+  /* @component media-card
+   * Featured, tappable card: cover image, optional badge and a caption footer
+   * over a blurred scrim. It bleeds past the column by --media-bleed so its
+   * footer lines up with .media-row. Use <span>s inside (it is a <button>).
+   * Elements:  .media-card__media  .media-card__image  .media-card__badge
+   *            .media-card__footer .media-card__icon   .media-card__body
+   *            .media-card__title  .media-card__subtitle
+   * States:    :hover (image zooms)  :focus-visible
+   */
+  .media-card {
+    --media-card-zoom: 1.045;
+    display: block;
+    width: calc(100% + (2 * var(--media-bleed)));
+    margin-inline: calc(-1 * var(--media-bleed));
+    padding: 0;
+    border: none;
+    background: none;
+    appearance: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .media-card:focus {
+    outline: none;
+  }
+
+  .media-card:focus-visible {
+    box-shadow: var(--ring-focus);
+    border-radius: var(--radius-lg);
+  }
+
+  .media-card__media {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    box-shadow: var(--ring-hairline);
+  }
+
+  .media-card__image {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 50%;
+    transform-origin: center 50%;
+    border-radius: inherit;
+    outline: var(--outline-image);
+    outline-offset: -1px;
+    transition:
+      transform var(--duration-media) var(--ease-out-expo),
+      filter var(--duration-media) var(--ease-out);
+  }
+
+  /* Blurred band behind the footer */
+  .media-card__media::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 1;
+    height: 48%;
+    pointer-events: none;
+    background: var(--color-media-tint);
+    backdrop-filter: var(--blur-media);
+    -webkit-backdrop-filter: var(--blur-media);
+    mask-image: var(--mask-fade-up);
+    -webkit-mask-image: var(--mask-fade-up);
+  }
+
+  /* Legibility gradient */
+  .media-card__media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    border-radius: inherit;
+    background: var(--gradient-media-scrim);
+  }
+
+  .media-card__badge {
+    position: absolute;
+    top: var(--space-3-5);
+    inset-inline-end: var(--space-3-5);
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .media-card__footer {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: var(--media-spine) minmax(0, 1fr);
+    column-gap: var(--media-gap);
+    align-items: center;
+    padding: var(--media-caption-start) var(--media-bleed) var(--media-caption-end);
+    pointer-events: none;
+  }
+
+  .media-card__icon {
+    justify-self: center;
+  }
+
+  .media-card__body {
+    display: block;
+    min-width: 0;
+  }
+
+  .media-card__title {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: var(--text-title);
+    font-weight: var(--weight-regular);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-snug);
+    color: var(--color-text-on-media);
+    text-shadow: var(--text-shadow-media);
+  }
+
+  .media-card__subtitle {
+    display: block;
+    margin-top: var(--space-0-5);
+    font-size: var(--text-caption);
+    line-height: var(--leading-cozy);
+    color: var(--color-text-on-media-muted);
+    text-shadow: var(--text-shadow-media-soft);
+    text-wrap: pretty;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .media-card:hover .media-card__image {
+      transform: scale(var(--media-card-zoom));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .media-card__image {
+      transition: none;
+    }
+  }
+
+  /* @component media-header
+   * Non-interactive heading with an app icon, title and subtitle. Opens a
+   * detail view.
+   * Elements:  .media-header__media (an .app-icon)  .media-header__body
+   *            .media-header__title  .media-header__subtitle
+   * Modifiers: --featured  large icon and serif title
+   */
+  .media-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .media-header__body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .media-header__title {
+    display: block;
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-normal);
+    color: var(--color-text);
+    text-wrap: balance;
+  }
+
+  .media-header__subtitle {
+    display: block;
+    margin-top: var(--space-0-5);
+    font-size: var(--text-caption);
+    line-height: var(--leading-compact);
+    letter-spacing: var(--tracking-wide);
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text-muted);
+    text-wrap: pretty;
+  }
+
+  .media-header--featured {
+    gap: var(--space-3-5);
+  }
+
+  .media-header--featured .media-header__title {
+    font-family: var(--font-heading);
+    font-size: var(--text-title);
+    font-weight: var(--weight-regular);
+    letter-spacing: var(--tracking-snug);
+    color: var(--color-text-strong);
+  }
+
+  .media-header--featured .media-header__subtitle {
+    line-height: var(--leading-cozy);
+  }
+
+  /* @component prose
+   * Stack of paragraphs with a fixed reading hierarchy. Use <p> children.
+   * Elements:  .prose__lead  brightest, sets the scene
+   *            .prose__body  the main explanation
+   *            .prose__note  dimmest, outcome or aside
+   */
+  .prose > * {
+    margin: 0;
+    font-size: var(--text-body);
+    line-height: var(--leading-body);
+    color: var(--color-text-secondary);
+  }
+
+  .prose > * + * {
+    margin-top: var(--space-3);
+  }
+
+  .prose__lead {
+    color: var(--color-text-lead);
+  }
+
+  .prose__note {
+    color: var(--color-text-muted);
+    text-wrap: pretty;
+  }
+
+  /* @component filmstrip
+   * Horizontal strip of phone screenshots that scrolls sideways. A parent can
+   * set --filmstrip-bleed to let the strip run to its padded edges.
+   * Elements:  .filmstrip__track  .filmstrip__frame (<figure>)  .filmstrip__image
+   * States:    .filmstrip__image.is-pending  hidden until the image loads
+   */
+  .filmstrip {
+    margin-inline: calc(-1 * var(--filmstrip-bleed, 0px));
+  }
+
+  .filmstrip__track {
+    display: flex;
+    gap: var(--space-2);
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-padding-inline: var(--filmstrip-bleed, 0px);
+    padding: 1px var(--filmstrip-bleed, 0px);
+    overscroll-behavior-x: contain;
+    overscroll-behavior-y: contain;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x;
+    scroll-behavior: auto;
+  }
+
+  .filmstrip__track::-webkit-scrollbar {
+    display: none;
+    height: 0;
+  }
+
+  .filmstrip__frame {
+    flex: none;
+    width: calc(var(--size-filmstrip) * 9 / 19.5);
+    height: var(--size-filmstrip);
+    aspect-ratio: 9 / 19.5;
+    margin: 0;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background: var(--color-bg);
+    box-shadow: var(--ring-hairline);
+  }
+
+  .filmstrip__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: inherit;
+    outline: var(--outline-image);
+    outline-offset: -1px;
+    user-select: none;
+    -webkit-user-drag: none;
+    transition: opacity var(--duration-fast) var(--ease-out-expo);
+  }
+
+  .filmstrip__image.is-pending {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .filmstrip__image {
+      transition: none;
+      opacity: 1;
+    }
+  }
+}

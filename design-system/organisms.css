@@ -1,0 +1,433 @@
+/* =============================================================================
+   ORGANISMS
+   Page-level pieces built from atoms and molecules. Organisms decide the
+   spacing between the components they contain.
+   ========================================================================== */
+
+@layer organisms {
+  /* @component hero
+   * Page identity: avatar, name and contact links, centered.
+   * Elements:  .hero__avatar (an .avatar)  .hero__name (<h1>)
+   *            .hero__links (a .button-group--tight of .icon-button--subtle)
+   */
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: var(--section-gap);
+  }
+
+  .hero__avatar {
+    margin-bottom: var(--space-5);
+  }
+
+  .hero__name {
+    font-family: var(--font-heading);
+    font-size: var(--text-display-fluid);
+    font-weight: var(--weight-regular);
+    letter-spacing: var(--tracking-snug);
+    color: var(--color-text);
+  }
+
+  .hero__role {
+    margin: var(--space-1-5) 0 0;
+    font-size: var(--text-body);
+    line-height: var(--leading-cozy);
+    color: var(--color-text-secondary);
+    text-wrap: balance;
+  }
+
+  .hero__links {
+    margin-top: var(--space-4);
+  }
+
+  /* @component gallery
+   * One featured .media-card followed by a list of .media-row, aligned on the
+   * shared media spine.
+   * Elements:  .gallery__list
+   */
+  .gallery {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .gallery__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4-5);
+  }
+
+  @media (max-width: 480px) {
+    .gallery {
+      gap: var(--space-5);
+    }
+
+    .gallery__list {
+      gap: var(--space-4);
+    }
+  }
+
+  /* @component timeline
+   * Vertical history with dots on a rail. Use an <ol>.
+   * Elements:  .timeline__item  .timeline__marker  .timeline__title (<h3>)
+   *            .timeline__meta  .timeline__detail
+   * Modifiers: .timeline__item--current  bright dot for the present entry
+   */
+  .timeline {
+    list-style: none;
+  }
+
+  .timeline__item {
+    position: relative;
+    padding-left: var(--space-7);
+    padding-bottom: var(--space-9);
+  }
+
+  .timeline__item:last-child {
+    padding-bottom: 0;
+  }
+
+  .timeline__item:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: calc((var(--size-marker) - 1px) / 2);
+    top: var(--space-4-5);
+    bottom: calc(-1 * var(--space-1));
+    width: 1px;
+    background: var(--color-border);
+  }
+
+  .timeline__marker {
+    position: absolute;
+    left: 0;
+    top: var(--space-1-5);
+    width: var(--size-marker);
+    height: var(--size-marker);
+    border-radius: var(--radius-full);
+    background: var(--color-text-muted);
+  }
+
+  .timeline__item--current .timeline__marker {
+    background: var(--color-text);
+  }
+
+  .timeline__heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-bottom: var(--space-0-5);
+  }
+
+  .timeline__dates {
+    flex: none;
+    font-size: var(--text-caption);
+    letter-spacing: var(--tracking-wide);
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text-muted);
+    white-space: nowrap;
+  }
+
+  .timeline__meta {
+    margin-bottom: var(--space-1-5);
+    font-size: var(--text-caption);
+    color: var(--color-text-muted);
+  }
+
+  .timeline__detail {
+    margin-top: 0;
+    font-size: var(--text-body);
+    color: var(--color-text-secondary);
+  }
+
+  /* @component entry-list
+   * Stacked list of titled entries (projects, roles). Use a <ul>.
+   * Elements:  .entry-list__item  .entry-list__title (<h3>)  .entry-list__detail
+   */
+  .entry-list {
+    list-style: none;
+  }
+
+  .entry-list__item {
+    margin-bottom: var(--space-6);
+  }
+
+  .entry-list__title {
+    margin-bottom: var(--space-0-5);
+  }
+
+  .entry-list__detail {
+    margin-top: var(--space-1);
+    font-size: var(--text-body);
+    color: var(--color-text-secondary);
+  }
+
+  /* @component index-list
+   * Two-column list: uppercase label, then a title that may be a link.
+   * Elements:  .index-list__item  .index-list__label  .index-list__title (<a> or <span>)
+   * States:    a.index-list__title:hover
+   */
+  .index-list {
+    --index-list-label-width: 5.5rem;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3-5);
+  }
+
+  .index-list__item {
+    display: grid;
+    grid-template-columns: var(--index-list-label-width) 1fr;
+    align-items: baseline;
+    gap: var(--space-5);
+  }
+
+  .index-list__label {
+    font-size: var(--text-label);
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-caps);
+    white-space: nowrap;
+  }
+
+  .index-list__title {
+    font-size: var(--text-body);
+    color: var(--color-text-secondary);
+  }
+
+  /* Arrow rides the last line of a wrapped title */
+  .index-list__external {
+    --icon-size: 0.7rem;
+    display: inline-block;
+    margin-left: var(--space-1-5);
+    vertical-align: 0.02em;
+    opacity: var(--opacity-faint);
+    transition:
+      opacity var(--duration-base) var(--ease-out),
+      transform var(--duration-base) var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    a.index-list__title:hover {
+      color: var(--color-link-hover);
+    }
+
+    a.index-list__title:hover .index-list__external {
+      opacity: 1;
+      transform: translate(1px, -1px);
+    }
+  }
+
+  a.index-list__title:focus-visible {
+    outline: none;
+    color: var(--color-link-hover);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--ring-focus);
+  }
+
+  /* @component footer
+   * Closing line of the page: copyright and a direct contact link.
+   * Elements:  .footer__copy  .footer__link
+   */
+  .footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-6);
+    margin-top: var(--section-gap); /* Collapses with the last section's margin */
+    padding-top: var(--space-6);
+    border-top: var(--border-hairline);
+    font-size: var(--text-caption);
+    color: var(--color-text-muted);
+  }
+
+  .footer__link {
+    color: var(--color-text-secondary);
+  }
+
+  .footer__link:focus-visible {
+    outline: none;
+    color: var(--color-link-hover);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--ring-focus);
+  }
+
+  /* @component detail
+   * Content of a drill-down view: .media-header, .prose, .filmstrip.
+   * Usually rendered inside .sheet__body by script.js.
+   */
+  .detail > .media-header {
+    margin-bottom: var(--space-4-5);
+  }
+
+  .detail > .filmstrip {
+    margin-top: var(--space-4-5);
+  }
+
+  /* @component sheet
+   * Bottom sheet for focused detail. Behaviour (open, close, drag, focus trap,
+   * scroll lock, history) lives in script.js.
+   * Elements:  .sheet__scrim  .sheet__frame  .sheet__panel (role="dialog")
+   *            .sheet__handle  .sheet__grabber  .sheet__close (an .icon-button)
+   *            .sheet__scroll  .sheet__body
+   * States:    [hidden]  .is-open  .is-animating  .is-dragging
+   *            html.is-scroll-locked, body.is-scroll-locked
+   */
+  .sheet {
+    --sheet-max-height: 88dvh;
+    --sheet-grabber-width: 36px;
+    --sheet-grabber-height: 4px;
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-sheet);
+    pointer-events: none;
+  }
+
+  .sheet.is-open {
+    pointer-events: auto;
+  }
+
+  .sheet__scrim {
+    position: absolute;
+    inset: 0;
+    background: var(--color-scrim);
+    opacity: 0;
+    transition: opacity var(--duration-sheet) var(--ease-out-expo);
+  }
+
+  .sheet.is-open .sheet__scrim {
+    opacity: 1;
+  }
+
+  .sheet__frame {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    pointer-events: none;
+  }
+
+  .sheet__panel {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    width: min(var(--layout-max-width), 100%);
+    max-height: var(--sheet-max-height);
+    overflow: hidden;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    background: var(--color-surface);
+    color: var(--color-text);
+    box-shadow: var(--ring-hairline), var(--shadow-sheet);
+    pointer-events: auto;
+    transform: translateY(110%);
+    transition: transform var(--duration-sheet) var(--ease-out-expo);
+  }
+
+  .sheet.is-open .sheet__panel {
+    transform: translateY(0);
+  }
+
+  .sheet.is-animating .sheet__panel,
+  .sheet.is-dragging .sheet__panel {
+    will-change: transform;
+  }
+
+  .sheet.is-animating .sheet__scrim {
+    will-change: opacity;
+  }
+
+  .sheet.is-dragging .sheet__panel,
+  .sheet.is-dragging .sheet__scrim {
+    transition: none;
+  }
+
+  .sheet.is-dragging .sheet__scroll {
+    overflow: hidden;
+    touch-action: none;
+  }
+
+  .sheet.is-dragging {
+    user-select: none;
+  }
+
+  .sheet__handle {
+    position: relative;
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--size-hit);
+    padding: var(--space-3-5) var(--space-6) var(--space-2-5);
+    cursor: grab;
+    touch-action: none;
+  }
+
+  .sheet__handle:active {
+    cursor: grabbing;
+  }
+
+  .sheet__grabber {
+    display: block;
+    width: var(--sheet-grabber-width);
+    height: var(--sheet-grabber-height);
+    border-radius: var(--radius-pill);
+    background: var(--color-handle);
+  }
+
+  .sheet__close {
+    position: absolute;
+    top: 0;
+    right: var(--space-2);
+  }
+
+  .sheet__scroll {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .sheet__scroll::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  .sheet__body {
+    --sheet-pad: var(--space-6);
+    --filmstrip-bleed: var(--sheet-pad);
+    padding: var(--space-1-5) var(--sheet-pad) calc(var(--space-15) + env(safe-area-inset-bottom));
+  }
+
+  html.is-scroll-locked,
+  body.is-scroll-locked {
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+
+  @media (max-width: 480px) {
+    .sheet__body {
+      --sheet-pad: var(--space-5);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sheet__scrim,
+    .sheet__panel {
+      transition: none;
+    }
+
+    .sheet.is-animating .sheet__panel,
+    .sheet.is-dragging .sheet__panel,
+    .sheet.is-animating .sheet__scrim {
+      will-change: auto;
+    }
+  }
+}

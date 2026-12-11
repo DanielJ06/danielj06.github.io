@@ -1,0 +1,125 @@
+/* =============================================================================
+   LAYOUT (templates)
+   Page skeleton: reading column, sections, fixed chrome, entrance motion.
+   ========================================================================== */
+
+@layer layout {
+  /* @component container
+   * Centered reading column. Every page puts its content in one.
+   */
+  .container {
+    max-width: var(--layout-max-width);
+    margin: 0 auto;
+    padding: var(--layout-pad-top) var(--layout-gutter) var(--layout-pad-bottom);
+  }
+
+  /* @component section
+   * A block of the page with an <h2> (or a .section__brand) on top.
+   * Separate sections with <hr class="separator">.
+   * Elements:  .section__intro    paragraph under the title (pair with .text-intro)
+   *            .section__brand    logo image used instead of an <h2>
+   *            .section__actions  row of actions under the copy (an .action-row)
+   */
+  .section {
+    margin-bottom: var(--section-gap);
+  }
+
+  .section:last-child {
+    margin-bottom: var(--space-8);
+  }
+
+  .section__intro {
+    margin-bottom: var(--space-6);
+  }
+
+  .section__brand {
+    display: block;
+    width: auto;
+    height: var(--size-brand-mark);
+    margin-bottom: var(--space-6);
+    opacity: var(--opacity-strong);
+  }
+
+  .section__actions {
+    margin-top: var(--space-4);
+  }
+
+  /* @component dock
+   * Pins small chrome (the language switch) to the top-end corner.
+   */
+  .dock {
+    position: fixed;
+    top: var(--dock-offset);
+    right: var(--dock-offset);
+    z-index: var(--z-dock);
+  }
+
+  /* On phones the column is full width, so a pinned dock would sit on top of
+     content. Let it scroll away with the hero instead. */
+  @media (max-width: 480px) {
+    .dock {
+      position: absolute;
+    }
+  }
+
+  /* @component entrance
+   * Page entrance: the dock, then .hero, then each child of <main> rises in
+   * with a --stagger-step delay. Separators fade instead of rising.
+   * Applied automatically by the selectors below; no class needed. Skipped
+   * entirely when the visitor prefers reduced motion.
+   */
+  @media (prefers-reduced-motion: no-preference) {
+    .dock,
+    .hero,
+    main > * {
+      animation: enter-rise var(--duration-entrance) var(--ease-out-expo) both;
+    }
+
+    main > .separator {
+      animation-name: enter-fade;
+    }
+
+    .hero {
+      animation-delay: var(--enter-delay-header);
+    }
+
+    main > * {
+      animation-delay: calc(var(--enter-delay-content) + var(--enter-index, 0) * var(--stagger-step));
+    }
+
+    main > :nth-child(2) { --enter-index: 1; }
+    main > :nth-child(3) { --enter-index: 2; }
+    main > :nth-child(4) { --enter-index: 3; }
+    main > :nth-child(5) { --enter-index: 4; }
+    main > :nth-child(6) { --enter-index: 5; }
+    main > :nth-child(7) { --enter-index: 6; }
+    main > :nth-child(8) { --enter-index: 7; }
+    main > :nth-child(9) { --enter-index: 8; }
+    main > :nth-child(10) { --enter-index: 9; }
+    main > :nth-child(n + 11) { --enter-index: 10; }
+  }
+
+  @keyframes enter-rise {
+    from {
+      opacity: 0;
+      transform: translateY(var(--enter-distance));
+      filter: blur(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+  }
+
+  @keyframes enter-fade {
+    from {
+      opacity: 0;
+      filter: blur(4px);
+    }
+    to {
+      opacity: 1;
+      filter: blur(0);
+    }
+  }
+}

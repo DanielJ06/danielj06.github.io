@@ -13,7 +13,7 @@
 
   function syncCvLink(lang) {
     const cvFile = CV_FILES[lang] || CV_FILES.en;
-    document.querySelectorAll('.download-cv').forEach(link => {
+    document.querySelectorAll('[data-cv-link]').forEach(link => {
       link.setAttribute('href', cvFile.href);
       link.setAttribute('download', cvFile.filename);
     });
@@ -40,6 +40,9 @@
 
   function detectLang() {
     if (location.pathname.startsWith('/pt')) return 'pt';
+    const forced = new URLSearchParams(window.location.search).get('lang');
+    if (forced === 'pt' || forced === 'en') return forced;
+
     const saved = localStorage.getItem('lang');
     if (saved === 'pt' || saved === 'en') return saved;
 
@@ -81,8 +84,8 @@
       if (!study) return;
       btn.setAttribute('aria-label', `${TRANSLATIONS[lang].case_open}: ${TRANSLATIONS[lang][study.keys.role]}`);
     });
-    document.querySelectorAll('.lang-toggle button').forEach(btn => {
-      btn.classList.toggle('active', btn.dataset.lang === lang);
+    document.querySelectorAll('button[data-lang]').forEach(btn => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.lang === lang));
     });
     document.title = TRANSLATIONS[lang].page_title;
     const description = TRANSLATIONS[lang].page_description;
@@ -100,27 +103,27 @@
 
   applyLang(detectLang());
 
-  document.querySelectorAll('.copy-email').forEach(btn => {
+  document.querySelectorAll('[data-copy-email]').forEach(btn => {
     let resetTimer = null;
 
     function flashLabel(key, { success = false } = {}) {
-      const label = btn.querySelector('.copy-label');
+      const label = btn.querySelector('.text-action__label, .button__label');
       if (resetTimer) clearTimeout(resetTimer);
 
-      label.classList.add('fade');
-      btn.classList.toggle('copied', success);
+      label.classList.add('is-swapping');
+      btn.classList.toggle('is-success', success);
 
       setTimeout(() => {
         label.textContent = TRANSLATIONS[currentLang()][key];
-        label.classList.remove('fade');
+        label.classList.remove('is-swapping');
       }, 150);
 
       resetTimer = setTimeout(() => {
-        label.classList.add('fade');
-        btn.classList.remove('copied');
+        label.classList.add('is-swapping');
+        btn.classList.remove('is-success');
         setTimeout(() => {
           label.textContent = TRANSLATIONS[currentLang()].cta_email;
-          label.classList.remove('fade');
+          label.classList.remove('is-swapping');
         }, 150);
       }, 2000);
     }
@@ -131,7 +134,7 @@
         return;
       }
 
-      navigator.clipboard.writeText(btn.dataset.email).then(() => {
+      navigator.clipboard.writeText(btn.dataset.copyEmail).then(() => {
         window.cuelume?.play('success');
         flashLabel('cta_email_copied', { success: true });
       }).catch(() => {
@@ -155,7 +158,7 @@
       const rotation = (Math.random() * 240 - 120).toFixed(0);
 
       const particle = document.createElement('span');
-      particle.className = 'photo-particle';
+      particle.className = 'avatar__particle';
       particle.textContent = PARTICLE_EMOJIS[Math.floor(Math.random() * PARTICLE_EMOJIS.length)];
       particle.style.setProperty('--px', `${px}px`);
       particle.style.setProperty('--py', `${py}px`);
@@ -166,13 +169,13 @@
     }
   }
 
-  const heroPhotoWrap = document.querySelector('.hero-photo-wrap');
-  const heroPhoto = document.querySelector('.hero-photo');
+  const heroPhotoWrap = document.querySelector('[data-avatar]');
+  const heroPhoto = heroPhotoWrap?.querySelector('.avatar__image');
   if (heroPhoto && heroPhotoWrap) {
     heroPhoto.addEventListener('click', () => {
-      heroPhoto.classList.remove('pulse');
+      heroPhoto.classList.remove('is-pulsing');
       void heroPhoto.offsetWidth;
-      heroPhoto.classList.add('pulse');
+      heroPhoto.classList.add('is-pulsing');
       spawnPhotoParticles(heroPhotoWrap, heroPhoto);
     });
     heroPhoto.addEventListener('keydown', event => {
@@ -183,7 +186,11 @@
     });
   }
 
-  document.querySelectorAll('.lang-toggle button').forEach(btn => {
+  document.querySelectorAll('[data-year]').forEach(el => {
+    el.textContent = String(new Date().getFullYear());
+  });
+
+  document.querySelectorAll('button[data-lang]').forEach(btn => {
     btn.addEventListener('click', () => {
       const selected = btn.dataset.lang;
       localStorage.setItem('lang', selected);
@@ -205,12 +212,12 @@
     filmFirst: 4,
   };
 
-  const sheet = document.querySelector('.case-sheet');
-  const panel = sheet?.querySelector('.case-sheet-panel');
-  const overlay = sheet?.querySelector('.case-sheet-overlay');
-  const handle = sheet?.querySelector('.case-sheet-handle');
-  const scroller = sheet?.querySelector('.case-sheet-scroll');
-  const bodyEl = sheet?.querySelector('.case-sheet-body');
+  const sheet = document.querySelector('.sheet');
+  const panel = sheet?.querySelector('.sheet__panel');
+  const overlay = sheet?.querySelector('.sheet__scrim');
+  const handle = sheet?.querySelector('.sheet__handle');
+  const scroller = sheet?.querySelector('.sheet__scroll');
+  const bodyEl = sheet?.querySelector('.sheet__body');
 
   if (sheet && panel && overlay && handle && scroller && bodyEl) {
     let openId = null;
@@ -234,8 +241,8 @@
 
     function lockBody() {
       lockY = window.scrollY;
-      document.documentElement.classList.add('case-sheet-locked');
-      document.body.classList.add('case-sheet-locked');
+      document.documentElement.classList.add('is-scroll-locked');
+      document.body.classList.add('is-scroll-locked');
       document.body.style.position = 'fixed';
       document.body.style.top = `-${lockY}px`;
       document.body.style.left = '0';
@@ -247,8 +254,8 @@
     }
 
     function unlockBody() {
-      document.documentElement.classList.remove('case-sheet-locked');
-      document.body.classList.remove('case-sheet-locked');
+      document.documentElement.classList.remove('is-scroll-locked');
+      document.body.classList.remove('is-scroll-locked');
       document.body.style.position = '';
       document.body.style.top = '';
       document.body.style.left = '';
@@ -293,14 +300,14 @@
 
     function filmImg(src, index) {
       const eager = index < SHEET.filmFirst;
-      return `<img src="${escapeHtml(src)}" alt="" width="390" height="844" loading="${eager ? 'eager' : 'lazy'}" decoding="async" draggable="false">`;
+      return `<img class="filmstrip__image" src="${escapeHtml(src)}" alt="" width="390" height="844" loading="${eager ? 'eager' : 'lazy'}" decoding="async" draggable="false">`;
     }
 
     function filmSlots(srcs, loaded) {
       return srcs.map((src, i) => (
         i < loaded
-          ? `<figure>${filmImg(src, i)}</figure>`
-          : `<figure data-src="${escapeHtml(src)}"></figure>`
+          ? `<figure class="filmstrip__frame">${filmImg(src, i)}</figure>`
+          : `<figure class="filmstrip__frame" data-src="${escapeHtml(src)}"></figure>`
       )).join('');
     }
 
@@ -308,8 +315,8 @@
       if (!srcs.length) return '';
       const label = currentLang() === 'pt' ? 'Capturas de tela' : 'Screenshots';
       return `
-        <div class="case-film" role="region" aria-label="${label}">
-          <div class="case-film-track">
+        <div class="filmstrip" role="region" aria-label="${label}">
+          <div class="filmstrip__track">
             ${filmSlots(srcs, loaded)}
           </div>
         </div>
@@ -349,7 +356,7 @@
       filmTimer = setTimeout(() => {
         filmTimer = null;
         if (openId !== id) return;
-        hydrateFilm(bodyEl.querySelector('.case-film-track'));
+        hydrateFilm(bodyEl.querySelector('.filmstrip__track'));
       }, reduceMotion ? 0 : SHEET.duration + 40);
     }
 
@@ -416,26 +423,29 @@
       const context = (keys.context && ui[keys.context]) || '';
       const detail = (keys.detail && ui[keys.detail]) || '';
       const insight = (keys.insight && ui[keys.insight]) || '';
-      const headClass = study.featured ? 'case-head case-head--featured' : 'case-head case-head--icon';
+      const headClass = study.featured ? 'media-header media-header--featured' : 'media-header';
+      const iconClass = study.featured ? 'app-icon app-icon--lg media-header__media' : 'app-icon media-header__media';
       const shots = caseShots(study);
       const split = deferFilm && !reduceMotion && shots.length > SHEET.filmFirst;
       const loaded = split ? SHEET.filmFirst : shots.length;
 
       clearFilmTimer();
       bodyEl.innerHTML = `
-        <div class="${headClass}">
-          <img class="project-card-icon" src="${escapeHtml(study.icon)}" alt="" width="48" height="48">
-          <div class="project-card-info">
-            <div class="case-head-title">
-              <h2 id="case-sheet-title">${escapeHtml(role)}</h2>
+        <article class="detail">
+          <div class="${headClass}">
+            <img class="${iconClass}" src="${escapeHtml(study.icon)}" alt="" width="48" height="48">
+            <div class="media-header__body">
+              <h2 class="media-header__title" id="case-sheet-title">${escapeHtml(role)}</h2>
+              ${downloads ? `<span class="media-header__subtitle">${escapeHtml(downloads)}</span>` : ''}
             </div>
-            ${downloads ? `<span class="project-card-tag case-downloads">${escapeHtml(downloads)}</span>` : ''}
           </div>
-        </div>
-        ${context ? `<div class="case-context" id="case-sheet-context">${context}</div>` : ''}
-        ${detail ? `<div class="case-copy" id="case-sheet-copy">${detail}</div>` : ''}
-        ${insight ? `<div class="case-insight" id="case-sheet-insight">${insight}</div>` : ''}
-        ${filmstrip(study, shots, loaded)}
+          <div class="prose">
+            ${context ? `<p class="prose__lead" id="case-sheet-context">${context}</p>` : ''}
+            ${detail ? `<p class="prose__body" id="case-sheet-copy">${detail}</p>` : ''}
+            ${insight ? `<p class="prose__note" id="case-sheet-insight">${insight}</p>` : ''}
+          </div>
+          ${filmstrip(study, shots, loaded)}
+        </article>
       `;
 
       const describedBy = detail
@@ -449,7 +459,7 @@
       else panel.removeAttribute('aria-describedby');
 
       scroller.scrollTop = 0;
-      bindFilmTrack(bodyEl.querySelector('.case-film-track'));
+      bindFilmTrack(bodyEl.querySelector('.filmstrip__track'));
       if (split) queueRestFilm(id);
     }
 
@@ -481,7 +491,7 @@
         }
       }
 
-      const closeBtn = sheet.querySelector('.case-sheet-close');
+      const closeBtn = sheet.querySelector('.sheet__close');
       closeBtn?.focus({ preventScroll: true });
     }
 
@@ -570,7 +580,7 @@
     function onPointerDown(event, fromHandle) {
       if (event.pointerType === 'mouse' && event.button !== 0) return;
       if (pointerTarget(event)) return;
-      if (event.target.closest('.case-film-track')) return;
+      if (event.target.closest('.filmstrip__track')) return;
       if (!fromHandle && scroller.scrollTop > 1) return;
       drag = {
         fromHandle,

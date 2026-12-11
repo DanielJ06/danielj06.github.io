@@ -1,0 +1,494 @@
+/* =============================================================================
+   ATOMS
+   The smallest pieces. Each block starts with an `@component <name>` header;
+   <name> is the block class and the catalog story id.
+   ========================================================================== */
+
+@layer atoms {
+  /* @component button
+   * Quiet action drawn as text inside a hairline ring. Use it for secondary
+   * tasks (copy, download, open). Works on <button> and <a>.
+   * Elements:  .button__label           wrap the text so it can cross-fade
+   * States:    :hover :active :focus-visible :disabled
+   *            .is-success              confirmation after an action
+   *            .button__label.is-swapping  label fading out before new text
+   */
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--size-control-min-width);
+    min-height: var(--size-control);
+    padding: var(--space-1-5) var(--space-3);
+    border: none;
+    border-radius: var(--radius-sm);
+    background: none;
+    box-shadow: var(--ring-hairline);
+    color: var(--color-text-secondary);
+    font-family: var(--font-body);
+    font-size: var(--text-caption);
+    line-height: var(--leading-snug);
+    text-decoration: none;
+    outline: none;
+    cursor: pointer;
+    transition:
+      color var(--duration-base) var(--ease-out),
+      box-shadow var(--duration-base) var(--ease-out),
+      transform var(--duration-moderate) var(--ease-spring);
+  }
+
+  .button:active {
+    transform: scale(var(--press-scale));
+    transition:
+      color var(--duration-base) var(--ease-out),
+      box-shadow var(--duration-base) var(--ease-out),
+      transform var(--duration-instant) var(--ease-in);
+  }
+
+  .button:focus-visible {
+    box-shadow: var(--ring-hairline-strong);
+    color: var(--color-link-hover);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .button:hover {
+      color: var(--color-link-hover);
+      box-shadow: var(--ring-hairline-strong);
+    }
+  }
+
+  .button.is-success {
+    color: var(--color-text);
+    box-shadow: var(--ring-hairline-strong);
+  }
+
+  /* Primary: the single filled action on a page */
+  .button--primary {
+    background: var(--color-primary-bg);
+    box-shadow: none;
+    color: var(--color-primary-text);
+    font-weight: var(--weight-medium);
+  }
+
+  .button--primary:focus-visible {
+    color: var(--color-primary-text);
+    box-shadow: var(--ring-focus);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .button--primary:hover {
+      background: var(--color-primary-bg-hover);
+      color: var(--color-primary-text);
+      box-shadow: none;
+    }
+  }
+
+  .button--primary.is-success {
+    color: var(--color-primary-text);
+    box-shadow: none;
+  }
+
+  .button:disabled {
+    opacity: var(--opacity-disabled);
+    color: var(--color-text-muted);
+    box-shadow: var(--ring-hairline);
+    transform: none;
+    cursor: not-allowed;
+  }
+
+  .button__label {
+    transition:
+      opacity var(--duration-fast) var(--ease-out),
+      filter var(--duration-fast) var(--ease-out);
+  }
+
+  .button__label.is-swapping {
+    opacity: 0;
+    filter: var(--blur-swap);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .button,
+    .button:active,
+    .button__label {
+      transition: none;
+    }
+  }
+
+  /* @component text-action
+   * Action drawn as type: icon + underlined label, no container. The page's
+   * default action style; it speaks the same language as links in prose.
+   * Works on <button> and <a>.
+   * Elements:  .text-action__icon   holds one or two .text-action__glyph
+   *            .text-action__glyph  an .icon; --success shows on .is-success
+   *            .text-action__label  cross-fades with .is-swapping
+   * Modifiers: --download  arrow nudges down on hover
+   * States:    :hover :active :focus-visible .is-success
+   */
+  .text-action {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--size-hit);
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    line-height: var(--leading-snug);
+    text-decoration: none;
+    outline: none;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform var(--duration-moderate) var(--ease-spring);
+  }
+
+  .text-action:active {
+    transform: scale(var(--press-scale));
+    transition: transform var(--duration-instant) var(--ease-in);
+  }
+
+  .text-action__icon {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: var(--size-icon-action);
+    height: var(--size-icon-action);
+    color: var(--color-text-muted);
+    transition: color var(--duration-base) var(--ease-out);
+  }
+
+  .text-action__glyph {
+    --icon-size: var(--size-icon-action);
+    grid-area: 1 / 1;
+    transition:
+      opacity var(--duration-fast) var(--ease-out),
+      transform var(--duration-base) var(--ease-out);
+  }
+
+  .text-action__glyph--success {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+
+  .text-action.is-success .text-action__glyph:not(.text-action__glyph--success) {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+
+  .text-action.is-success .text-action__glyph--success {
+    opacity: 1;
+    transform: none;
+  }
+
+  .text-action.is-success .text-action__icon {
+    color: var(--color-text);
+  }
+
+  .text-action__label {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: var(--color-underline);
+    text-underline-offset: 0.3em;
+    transition:
+      opacity var(--duration-fast) var(--ease-out),
+      filter var(--duration-fast) var(--ease-out),
+      text-decoration-color var(--duration-base) var(--ease-out);
+  }
+
+  .text-action__label.is-swapping {
+    opacity: 0;
+    filter: var(--blur-swap);
+  }
+
+  .text-action:focus-visible .text-action__label {
+    text-decoration-color: currentColor;
+  }
+
+  .text-action:focus-visible {
+    border-radius: var(--radius-sm);
+    box-shadow: var(--ring-focus);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .text-action:hover .text-action__label {
+      text-decoration-color: currentColor;
+    }
+
+    .text-action:hover .text-action__icon {
+      color: var(--color-text);
+    }
+
+    .text-action--download:hover .text-action__glyph {
+      transform: translateY(1.5px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .text-action,
+    .text-action:active,
+    .text-action__icon,
+    .text-action__glyph,
+    .text-action__label {
+      transition: none;
+    }
+  }
+
+  /* @component icon-button
+   * Square, borderless control that holds one .icon. Always give it an
+   * aria-label. Works on <button> and <a>.
+   * Modifiers: --compact   2.5rem box instead of the 44px touch target
+   *            --subtle    dimmed at rest, lifts on hover, no focus ring
+   * States:    :hover :active :focus-visible
+   */
+  .icon-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--size-hit);
+    height: var(--size-hit);
+    padding: 0;
+    border: none;
+    border-radius: var(--radius-md);
+    background: none;
+    color: var(--color-text-muted);
+    outline: none;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition:
+      color var(--duration-base) var(--ease-out),
+      opacity var(--duration-base) var(--ease-out),
+      transform var(--duration-base) var(--ease-out);
+  }
+
+  .icon-button:active {
+    transform: scale(var(--press-scale));
+  }
+
+  .icon-button:focus-visible {
+    color: var(--color-link-hover);
+    box-shadow: var(--ring-focus);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .icon-button:hover {
+      color: var(--color-link-hover);
+    }
+  }
+
+  .icon-button--compact {
+    width: var(--size-control);
+    height: var(--size-control);
+  }
+
+  .icon-button--subtle {
+    opacity: var(--opacity-subtle);
+  }
+
+  .icon-button--subtle:focus-visible {
+    opacity: 1;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .icon-button--subtle:hover {
+      opacity: 1;
+      transform: translateY(-1px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .icon-button {
+      transition: none;
+    }
+  }
+
+  /* @component icon
+   * An <svg> that references a symbol in design-system/icons.svg:
+   *   <svg class="icon icon--sm" aria-hidden="true"><use href="design-system/icons.svg#mail"></use></svg>
+   * Icons draw with currentColor. Never paste raw <path> markup into pages.
+   * Modifiers: --xs (13px) --sm (0.95rem) --md (18px)
+   */
+  .icon {
+    display: block;
+    flex: none;
+    width: var(--icon-size, 1em);
+    height: var(--icon-size, 1em);
+  }
+
+  .icon--xs {
+    --icon-size: var(--size-icon-xs);
+  }
+
+  .icon--sm {
+    --icon-size: var(--size-icon-sm);
+  }
+
+  .icon--md {
+    --icon-size: var(--size-icon-md);
+  }
+
+  /* @component avatar
+   * Round profile photo with an image outline.
+   * Elements:  .avatar__image     the <img>
+   *            .avatar__particle  emoji spawned by script.js on tap
+   * Modifiers: --interactive      hover grow, press, pulse, focus ring
+   * States:    .avatar__image.is-pulsing
+   */
+  .avatar {
+    --avatar-size: var(--size-avatar-lg);
+    --avatar-hover-scale: 1.06;
+    --avatar-pulse-peak: 1.08;
+    --avatar-particle-size: 1.6rem;
+    position: relative;
+  }
+
+  .avatar__image {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: var(--avatar-size);
+    height: var(--avatar-size);
+    border-radius: var(--radius-full);
+    object-fit: cover;
+    object-position: center 25%;
+    background: var(--color-bg);
+    outline: var(--outline-image);
+    outline-offset: -1px;
+  }
+
+  .avatar--interactive .avatar__image {
+    cursor: pointer;
+    transition:
+      transform var(--duration-slow) var(--ease-spring),
+      box-shadow var(--duration-slow) var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .avatar--interactive .avatar__image:hover {
+      transform: scale(var(--avatar-hover-scale));
+    }
+  }
+
+  .avatar--interactive .avatar__image:active {
+    transform: scale(var(--press-scale));
+    transition: transform var(--duration-fast) var(--ease-out);
+  }
+
+  .avatar--interactive .avatar__image:focus {
+    outline: var(--outline-image);
+    outline-offset: -1px;
+  }
+
+  .avatar--interactive .avatar__image:focus-visible {
+    box-shadow: var(--ring-focus);
+  }
+
+  .avatar__image.is-pulsing {
+    animation: avatar-pulse var(--duration-pulse) var(--ease-spring);
+  }
+
+  @keyframes avatar-pulse {
+    0% { transform: scale(var(--press-scale)); }
+    60% { transform: scale(var(--avatar-pulse-peak)); }
+    100% { transform: scale(var(--avatar-hover-scale)); }
+  }
+
+  .avatar__particle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 0;
+    pointer-events: none;
+    font-size: var(--avatar-particle-size);
+    line-height: var(--leading-none);
+    will-change: transform, opacity;
+    animation: avatar-particle var(--duration-burst) var(--ease-out-expo) forwards;
+  }
+
+  @keyframes avatar-particle {
+    0% {
+      transform: translate(-50%, -50%) scale(1) rotate(0deg);
+      opacity: 1;
+    }
+    55% {
+      opacity: 1;
+    }
+    100% {
+      transform: translate(calc(-50% + var(--px)), calc(-50% + var(--py))) scale(0.7) rotate(var(--pr));
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .avatar--interactive .avatar__image {
+      transition: none;
+    }
+
+    .avatar__image.is-pulsing {
+      animation: none;
+    }
+  }
+
+  /* @component app-icon
+   * Rounded-square product icon with outline and soft shadow.
+   * Modifiers: --lg (featured size; shrinks on small screens). Default is md.
+   */
+  .app-icon {
+    display: block;
+    flex: none;
+    width: var(--app-icon-size, var(--size-app-icon-md));
+    height: var(--app-icon-size, var(--size-app-icon-md));
+    border-radius: var(--radius-squircle);
+    outline: var(--outline-image);
+    outline-offset: -1px;
+    box-shadow: var(--shadow-icon);
+  }
+
+  .app-icon--lg {
+    --app-icon-size: var(--size-app-icon-lg);
+  }
+
+  /* @component badge
+   * Glass pill with an icon and a short label. Built to sit on imagery.
+   * Elements:  .badge__icon
+   * Modifiers: --award  gold seal icon
+   */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-1-5) var(--space-3) var(--space-1-5) var(--space-1-5);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface-glass-strong);
+    backdrop-filter: var(--blur-glass);
+    -webkit-backdrop-filter: var(--blur-glass);
+    box-shadow: var(--ring-hairline-strong), var(--shadow-float);
+    color: var(--color-text-strong);
+    font-size: var(--text-caption);
+    font-weight: var(--weight-medium);
+    letter-spacing: var(--tracking-wide);
+    line-height: var(--leading-none);
+    white-space: nowrap;
+  }
+
+  .badge__icon {
+    --icon-size: var(--size-icon-md);
+  }
+
+  .badge--award .badge__icon {
+    color: var(--color-award);
+    --icon-accent: var(--color-award-ink);
+  }
+
+  /* @component separator
+   * Hairline between page sections. Use <hr class="separator">.
+   * Override the surrounding space with --separator-space.
+   */
+  .separator {
+    border: none;
+    border-top: var(--border-hairline);
+    margin-block: var(--separator-space, var(--section-gap));
+  }
+}
