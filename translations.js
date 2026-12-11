@@ -94,7 +94,6 @@ const TRANSLATIONS = {
 
     cta_email: "Copy email",
     cta_email_copied: "Copied",
-    cta_email_failed: "Unable to copy. Use the mail icon instead.",
     cta_cv: "Download CV",
 
     case_close: "Close",
@@ -196,7 +195,6 @@ const TRANSLATIONS = {
 
     cta_email: "Copiar email",
     cta_email_copied: "Copiado",
-    cta_email_failed: "Não foi possível copiar. Use o ícone de email.",
     cta_cv: "Baixar CV",
 
     case_close: "Fechar",

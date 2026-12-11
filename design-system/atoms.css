@@ -203,6 +203,48 @@
     filter: var(--blur-swap);
   }
 
+  /* Stacked labels: every state shares one grid cell, so the action is as
+     wide as its longest label and swapping state never shifts the layout. */
+  .text-action__label--stack {
+    display: inline-grid;
+    text-decoration: none;
+  }
+
+  .text-action__text {
+    grid-area: 1 / 1;
+    justify-self: start; /* <button> centers text; keep labels on the icon */
+    text-decoration: inherit;
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: var(--color-underline);
+    text-underline-offset: 0.3em;
+    transition:
+      opacity var(--duration-fast) var(--ease-out),
+      filter var(--duration-fast) var(--ease-out),
+      text-decoration-color var(--duration-base) var(--ease-out);
+  }
+
+  .text-action__text--success,
+  .text-action.is-success .text-action__text:not(.text-action__text--success) {
+    opacity: 0;
+    filter: var(--blur-swap);
+  }
+
+  .text-action.is-success .text-action__text--success {
+    opacity: 1;
+    filter: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .text-action:hover .text-action__text {
+      text-decoration-color: currentColor;
+    }
+  }
+
+  .text-action:focus-visible .text-action__text {
+    text-decoration-color: currentColor;
+  }
+
   .text-action:focus-visible .text-action__label {
     text-decoration-color: currentColor;
   }
@@ -231,7 +273,8 @@
     .text-action:active,
     .text-action__icon,
     .text-action__glyph,
-    .text-action__label {
+    .text-action__label,
+    .text-action__text {
       transition: none;
     }
   }

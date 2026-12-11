@@ -103,43 +103,29 @@
 
   applyLang(detectLang());
 
+  // Both labels sit in one grid cell (see .text-action__label--stack), so the
+  // button keeps the width of the longer one and the swap never moves the row.
   document.querySelectorAll('[data-copy-email]').forEach(btn => {
+    const [idle, success] = btn.querySelectorAll('.text-action__text');
     let resetTimer = null;
 
-    function flashLabel(key, { success = false } = {}) {
-      const label = btn.querySelector('.text-action__label, .button__label');
-      if (resetTimer) clearTimeout(resetTimer);
-
-      label.classList.add('is-swapping');
-      btn.classList.toggle('is-success', success);
-
-      setTimeout(() => {
-        label.textContent = TRANSLATIONS[currentLang()][key];
-        label.classList.remove('is-swapping');
-      }, 150);
-
-      resetTimer = setTimeout(() => {
-        label.classList.add('is-swapping');
-        btn.classList.remove('is-success');
-        setTimeout(() => {
-          label.textContent = TRANSLATIONS[currentLang()].cta_email;
-          label.classList.remove('is-swapping');
-        }, 150);
-      }, 2000);
+    function setSuccess(on) {
+      btn.classList.toggle('is-success', on);
+      idle.setAttribute('aria-hidden', String(on));
+      success.setAttribute('aria-hidden', String(!on));
     }
 
     btn.addEventListener('click', () => {
-      if (!navigator.clipboard?.writeText) {
-        flashLabel('cta_email_failed');
-        return;
-      }
+      const email = btn.dataset.copyEmail;
+      const fallback = () => { window.location.href = `mailto:${email}`; };
+      if (!navigator.clipboard?.writeText) return fallback();
 
-      navigator.clipboard.writeText(btn.dataset.copyEmail).then(() => {
+      navigator.clipboard.writeText(email).then(() => {
         window.cuelume?.play('success');
-        flashLabel('cta_email_copied', { success: true });
-      }).catch(() => {
-        flashLabel('cta_email_failed');
-      });
+        if (resetTimer) clearTimeout(resetTimer);
+        setSuccess(true);
+        resetTimer = setTimeout(() => setSuccess(false), 2000);
+      }).catch(fallback);
     });
   });
 

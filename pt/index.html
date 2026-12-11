@@ -128,7 +128,10 @@
               <svg class="icon text-action__glyph"><use href="design-system/icons.svg#mail"></use></svg>
               <svg class="icon text-action__glyph text-action__glyph--success"><use href="design-system/icons.svg#check"></use></svg>
             </span>
-            <span class="text-action__label" data-i18n="cta_email">Copiar email</span>
+            <span class="text-action__label text-action__label--stack" aria-live="polite">
+              <span class="text-action__text" data-i18n="cta_email">Copiar email</span>
+              <span class="text-action__text text-action__text--success" data-i18n="cta_email_copied" aria-hidden="true">Copiado</span>
+            </span>
           </button>
           <a class="text-action text-action--download" href="assets/Daniel_Rodrigues_CV_PT.docx" download="Daniel_Rodrigues_CV_PT.docx" data-cv-link data-cuelume-hover="tick">
             <span class="text-action__icon" aria-hidden="true">
